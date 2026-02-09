@@ -1,0 +1,1109 @@
+/* ============================================================
+   Adobe Spectrum Design System - Official Implementation
+   Based on https://spectrum.adobe.com design tokens
+   ============================================================ */
+
+/* ===================== SPECTRUM TOKENS ===================== */
+:root {
+    /* -------- Gray Scale (Darkest Theme) -------- */
+    --spectrum-gray-50: #0f0f0f;
+    --spectrum-gray-75: #1a1a1a;
+    --spectrum-gray-100: #1d1d1d;
+    --spectrum-gray-200: #2c2c2c;
+    --spectrum-gray-300: #3d3d3d;
+    --spectrum-gray-400: #4d4d4d;
+    --spectrum-gray-500: #5e5e5e;
+    --spectrum-gray-600: #747474;
+    --spectrum-gray-700: #909090;
+    --spectrum-gray-800: #b9b9b9;
+    --spectrum-gray-900: #e3e3e3;
+
+    /* -------- Blue (Accent) -------- */
+    --spectrum-blue-100: #003877;
+    --spectrum-blue-200: #00418a;
+    --spectrum-blue-300: #004c9e;
+    --spectrum-blue-400: #0059b3;
+    --spectrum-blue-500: #0068c8;
+    --spectrum-blue-600: #147af3;
+    --spectrum-blue-700: #3d9afc;
+    --spectrum-blue-800: #6bb7ff;
+    --spectrum-blue-900: #9bd1ff;
+    --spectrum-blue-1000: #c9eaff;
+
+    /* -------- Red (Negative) -------- */
+    --spectrum-red-400: #d31510;
+    --spectrum-red-500: #e22920;
+    --spectrum-red-600: #ec5b62;
+    --spectrum-red-700: #f47b7b;
+    --spectrum-red-800: #fc9f9f;
+
+    /* -------- Green (Positive) -------- */
+    --spectrum-green-400: #048a35;
+    --spectrum-green-500: #12a43e;
+    --spectrum-green-600: #2dbd59;
+    --spectrum-green-700: #62d17e;
+    --spectrum-green-800: #89e29d;
+
+    /* -------- Orange (Notice) -------- */
+    --spectrum-orange-400: #c56500;
+    --spectrum-orange-500: #d97400;
+    --spectrum-orange-600: #ed8e00;
+    --spectrum-orange-700: #f8aa43;
+    --spectrum-orange-800: #ffbf69;
+
+    /* -------- Semantic Colors -------- */
+    --spectrum-accent-background-color-default: var(--spectrum-blue-600);
+    --spectrum-accent-background-color-hover: var(--spectrum-blue-700);
+    --spectrum-accent-background-color-active: var(--spectrum-blue-800);
+
+    --spectrum-negative-background-color-default: var(--spectrum-red-500);
+    --spectrum-negative-background-color-hover: var(--spectrum-red-600);
+
+    --spectrum-positive-background-color-default: var(--spectrum-green-500);
+    --spectrum-notice-background-color-default: var(--spectrum-orange-500);
+
+    /* -------- Background Colors -------- */
+    --spectrum-background-layer-1: var(--spectrum-gray-50);
+    --spectrum-background-layer-2: var(--spectrum-gray-100);
+    --spectrum-background-layer-3: var(--spectrum-gray-200);
+
+    /* -------- Border Colors -------- */
+    --spectrum-border-color-default: var(--spectrum-gray-400);
+    --spectrum-border-color-hover: var(--spectrum-gray-500);
+    --spectrum-border-color-focus: var(--spectrum-blue-600);
+    --spectrum-border-color-disabled: var(--spectrum-gray-300);
+
+    /* -------- Text Colors -------- */
+    --spectrum-neutral-content-color-default: var(--spectrum-gray-900);
+    --spectrum-neutral-content-color-quiet: var(--spectrum-gray-700);
+    --spectrum-neutral-content-color-disabled: var(--spectrum-gray-500);
+
+    /* -------- Component Heights (Desktop) -------- */
+    --spectrum-component-height-50: 20px;
+    --spectrum-component-height-75: 24px;
+    --spectrum-component-height-100: 32px;
+    --spectrum-component-height-200: 40px;
+    --spectrum-component-height-300: 48px;
+    --spectrum-component-height-400: 56px;
+
+    /* -------- Corner Radius -------- */
+    --spectrum-corner-radius-75: 2px;
+    --spectrum-corner-radius-100: 4px;
+    --spectrum-corner-radius-200: 8px;
+    --spectrum-corner-radius-300: 12px;
+    --spectrum-corner-radius-400: 16px;
+
+    /* -------- Border Width -------- */
+    --spectrum-border-width-100: 1px;
+    --spectrum-border-width-200: 2px;
+
+    /* -------- Spacing -------- */
+    --spectrum-spacing-75: 4px;
+    --spectrum-spacing-100: 8px;
+    --spectrum-spacing-200: 12px;
+    --spectrum-spacing-300: 16px;
+    --spectrum-spacing-400: 24px;
+    --spectrum-spacing-500: 32px;
+    --spectrum-spacing-600: 48px;
+
+    /* -------- Component Edge to Text -------- */
+    --spectrum-component-edge-to-text-75: 8px;
+    --spectrum-component-edge-to-text-100: 12px;
+    --spectrum-component-edge-to-text-200: 16px;
+    --spectrum-component-edge-to-text-300: 20px;
+
+    /* -------- Typography -------- */
+    --spectrum-font-family-base: adobe-clean, 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, 'Trebuchet MS', 'Lucida Grande', sans-serif;
+    --spectrum-font-family-ar: 'Source Sans Pro', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    --spectrum-font-size-50: 11px;
+    --spectrum-font-size-75: 12px;
+    --spectrum-font-size-100: 14px;
+    --spectrum-font-size-200: 16px;
+    --spectrum-font-size-300: 18px;
+    --spectrum-font-size-400: 20px;
+    --spectrum-font-size-500: 22px;
+    --spectrum-font-size-600: 25px;
+    --spectrum-font-size-700: 28px;
+    --spectrum-font-size-800: 32px;
+    --spectrum-font-size-900: 36px;
+
+    --spectrum-line-height-100: 1.3;
+    --spectrum-line-height-200: 1.5;
+
+    /* -------- Shadows -------- */
+    --spectrum-drop-shadow-x: 0;
+    --spectrum-drop-shadow-y: 1px;
+    --spectrum-drop-shadow-blur: 4px;
+
+    /* -------- Animation -------- */
+    --spectrum-animation-duration-100: 130ms;
+    --spectrum-animation-duration-200: 160ms;
+    --spectrum-animation-duration-300: 190ms;
+    --spectrum-animation-ease-in-out: cubic-bezier(0.45, 0, 0.40, 1);
+    --spectrum-animation-ease-out: cubic-bezier(0, 0, 0.40, 1);
+}
+
+/* ===================== BASE STYLES ===================== */
+body.spectrum-dark {
+    background-color: var(--spectrum-background-layer-1);
+    color: var(--spectrum-neutral-content-color-default);
+    font-family: var(--spectrum-font-family-base);
+    font-size: var(--spectrum-font-size-100);
+    line-height: var(--spectrum-line-height-200);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+[dir="rtl"] body.spectrum-dark {
+    font-family: var(--spectrum-font-family-ar);
+}
+
+/* ===================== SPECTRUM TYPOGRAPHY ===================== */
+.spectrum-Heading {
+    font-weight: 700;
+    color: var(--spectrum-neutral-content-color-default);
+    margin: 0;
+}
+
+.spectrum-Heading--sizeXXL {
+    font-size: var(--spectrum-font-size-900);
+    line-height: var(--spectrum-line-height-100);
+}
+
+.spectrum-Heading--sizeXL {
+    font-size: var(--spectrum-font-size-700);
+    line-height: var(--spectrum-line-height-100);
+}
+
+.spectrum-Heading--sizeL {
+    font-size: var(--spectrum-font-size-500);
+    line-height: var(--spectrum-line-height-100);
+}
+
+.spectrum-Heading--sizeM {
+    font-size: var(--spectrum-font-size-400);
+    line-height: var(--spectrum-line-height-100);
+}
+
+.spectrum-Heading--sizeS {
+    font-size: var(--spectrum-font-size-300);
+    line-height: var(--spectrum-line-height-100);
+}
+
+.spectrum-Body {
+    font-size: var(--spectrum-font-size-100);
+    line-height: var(--spectrum-line-height-200);
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-Body--secondary {
+    color: var(--spectrum-neutral-content-color-quiet);
+}
+
+/* ===================== SPECTRUM BUTTON ===================== */
+.spectrum-Button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spectrum-spacing-100);
+    border: var(--spectrum-border-width-200) solid transparent;
+    border-radius: var(--spectrum-corner-radius-100);
+    font-family: inherit;
+    font-size: var(--spectrum-font-size-100);
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out),
+        border-color var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out),
+        color var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out);
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.spectrum-Button:focus-visible {
+    outline: var(--spectrum-border-width-200) solid var(--spectrum-blue-600);
+    outline-offset: 2px;
+}
+
+/* Button Sizes */
+.spectrum-Button--sizeS {
+    height: var(--spectrum-component-height-75);
+    padding: 0 var(--spectrum-component-edge-to-text-75);
+    font-size: var(--spectrum-font-size-75);
+    border-radius: var(--spectrum-corner-radius-75);
+}
+
+.spectrum-Button--sizeM {
+    height: var(--spectrum-component-height-100);
+    padding: 0 var(--spectrum-component-edge-to-text-100);
+}
+
+.spectrum-Button--sizeL {
+    height: var(--spectrum-component-height-200);
+    padding: 0 var(--spectrum-component-edge-to-text-200);
+    font-size: var(--spectrum-font-size-200);
+}
+
+.spectrum-Button--sizeXL {
+    height: var(--spectrum-component-height-300);
+    padding: 0 var(--spectrum-component-edge-to-text-300);
+    font-size: var(--spectrum-font-size-200);
+}
+
+/* Accent Button (Filled) */
+.spectrum-Button--fill.spectrum-Button--accent {
+    background-color: var(--spectrum-accent-background-color-default);
+    border-color: var(--spectrum-accent-background-color-default);
+    color: white;
+}
+
+.spectrum-Button--fill.spectrum-Button--accent:hover {
+    background-color: var(--spectrum-accent-background-color-hover);
+    border-color: var(--spectrum-accent-background-color-hover);
+}
+
+.spectrum-Button--fill.spectrum-Button--accent:active {
+    background-color: var(--spectrum-accent-background-color-active);
+    border-color: var(--spectrum-accent-background-color-active);
+}
+
+/* Negative Button (Filled) */
+.spectrum-Button--fill.spectrum-Button--negative {
+    background-color: var(--spectrum-negative-background-color-default);
+    border-color: var(--spectrum-negative-background-color-default);
+    color: white;
+}
+
+.spectrum-Button--fill.spectrum-Button--negative:hover {
+    background-color: var(--spectrum-negative-background-color-hover);
+    border-color: var(--spectrum-negative-background-color-hover);
+}
+
+/* Primary Button (Outline) */
+.spectrum-Button--outline.spectrum-Button--primary {
+    background-color: transparent;
+    border-color: var(--spectrum-gray-800);
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-Button--outline.spectrum-Button--primary:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.spectrum-Button--outline.spectrum-Button--primary:active {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Secondary Button */
+.spectrum-Button--outline.spectrum-Button--secondary {
+    background-color: transparent;
+    border-color: var(--spectrum-gray-500);
+    color: var(--spectrum-neutral-content-color-quiet);
+}
+
+.spectrum-Button--outline.spectrum-Button--secondary:hover {
+    border-color: var(--spectrum-gray-600);
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+/* Quiet Button (No border) */
+.spectrum-Button--quiet {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-Button--quiet:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Disabled State */
+.spectrum-Button:disabled,
+.spectrum-Button.is-disabled {
+    background-color: var(--spectrum-gray-200);
+    border-color: var(--spectrum-gray-200);
+    color: var(--spectrum-neutral-content-color-disabled);
+    cursor: not-allowed;
+}
+
+/* ===================== SPECTRUM ACTION BUTTON ===================== */
+.spectrum-ActionButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spectrum-spacing-75);
+    height: var(--spectrum-component-height-100);
+    min-width: var(--spectrum-component-height-100);
+    padding: 0 var(--spectrum-spacing-100);
+    background-color: transparent;
+    border: var(--spectrum-border-width-100) solid transparent;
+    border-radius: var(--spectrum-corner-radius-100);
+    font-family: inherit;
+    font-size: var(--spectrum-font-size-100);
+    color: var(--spectrum-neutral-content-color-default);
+    cursor: pointer;
+    transition: all var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-ActionButton:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: var(--spectrum-border-color-hover);
+}
+
+.spectrum-ActionButton:active {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.spectrum-ActionButton.is-selected {
+    background-color: var(--spectrum-gray-300);
+    border-color: transparent;
+}
+
+/* ===================== SPECTRUM TEXT FIELD ===================== */
+.spectrum-Textfield {
+    display: inline-flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+}
+
+.spectrum-Textfield-input {
+    height: var(--spectrum-component-height-100);
+    padding: 0 var(--spectrum-component-edge-to-text-100);
+    background-color: var(--spectrum-gray-100);
+    border: var(--spectrum-border-width-100) solid var(--spectrum-border-color-default);
+    border-radius: var(--spectrum-corner-radius-100);
+    font-family: inherit;
+    font-size: var(--spectrum-font-size-100);
+    color: var(--spectrum-neutral-content-color-default);
+    transition:
+        border-color var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out),
+        box-shadow var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-Textfield-input::placeholder {
+    color: var(--spectrum-neutral-content-color-quiet);
+}
+
+.spectrum-Textfield-input:hover {
+    border-color: var(--spectrum-border-color-hover);
+}
+
+.spectrum-Textfield-input:focus {
+    outline: none;
+    border-color: var(--spectrum-border-color-focus);
+    box-shadow: 0 0 0 1px var(--spectrum-border-color-focus);
+}
+
+.spectrum-Textfield-input:disabled {
+    background-color: var(--spectrum-gray-75);
+    border-color: var(--spectrum-border-color-disabled);
+    color: var(--spectrum-neutral-content-color-disabled);
+    cursor: not-allowed;
+}
+
+/* Text Field Sizes */
+.spectrum-Textfield--sizeS .spectrum-Textfield-input {
+    height: var(--spectrum-component-height-75);
+    padding: 0 var(--spectrum-component-edge-to-text-75);
+    font-size: var(--spectrum-font-size-75);
+}
+
+.spectrum-Textfield--sizeL .spectrum-Textfield-input {
+    height: var(--spectrum-component-height-200);
+    padding: 0 var(--spectrum-component-edge-to-text-200);
+    font-size: var(--spectrum-font-size-200);
+}
+
+.spectrum-Textfield--sizeXL .spectrum-Textfield-input {
+    height: var(--spectrum-component-height-300);
+    padding: 0 var(--spectrum-component-edge-to-text-300);
+    font-size: var(--spectrum-font-size-200);
+}
+
+/* ===================== SPECTRUM PICKER (SELECT) ===================== */
+.spectrum-Picker {
+    display: inline-flex;
+    position: relative;
+    width: 100%;
+}
+
+.spectrum-Picker-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: var(--spectrum-component-height-100);
+    padding: 0 var(--spectrum-component-edge-to-text-100);
+    padding-right: calc(var(--spectrum-component-edge-to-text-100) + 20px);
+    background-color: var(--spectrum-gray-100);
+    border: var(--spectrum-border-width-100) solid var(--spectrum-border-color-default);
+    border-radius: var(--spectrum-corner-radius-100);
+    font-family: inherit;
+    font-size: var(--spectrum-font-size-100);
+    color: var(--spectrum-neutral-content-color-default);
+    text-align: start;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23909090' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--spectrum-spacing-100) center;
+    background-size: 18px;
+    transition: all var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-Picker-trigger:hover {
+    border-color: var(--spectrum-border-color-hover);
+}
+
+.spectrum-Picker-trigger:focus {
+    outline: none;
+    border-color: var(--spectrum-border-color-focus);
+    box-shadow: 0 0 0 1px var(--spectrum-border-color-focus);
+}
+
+[dir="rtl"] .spectrum-Picker-trigger {
+    padding-left: calc(var(--spectrum-component-edge-to-text-100) + 20px);
+    padding-right: var(--spectrum-component-edge-to-text-100);
+    background-position: left var(--spectrum-spacing-100) center;
+}
+
+/* ===================== SPECTRUM FIELD LABEL ===================== */
+.spectrum-FieldLabel {
+    display: block;
+    padding-bottom: var(--spectrum-spacing-75);
+    font-size: var(--spectrum-font-size-75);
+    font-weight: 600;
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-FieldLabel--sizeM {
+    font-size: var(--spectrum-font-size-100);
+}
+
+/* ===================== SPECTRUM TABLE ===================== */
+.spectrum-Table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--spectrum-background-layer-2);
+    border-radius: var(--spectrum-corner-radius-200);
+    overflow: hidden;
+}
+
+.spectrum-Table-head {
+    background-color: var(--spectrum-background-layer-3);
+}
+
+.spectrum-Table-headCell {
+    padding: var(--spectrum-spacing-200) var(--spectrum-spacing-300);
+    font-size: var(--spectrum-font-size-75);
+    font-weight: 700;
+    color: var(--spectrum-neutral-content-color-quiet);
+    text-align: start;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: var(--spectrum-border-width-200) solid var(--spectrum-gray-300);
+}
+
+.spectrum-Table-body {}
+
+.spectrum-Table-row {
+    transition: background-color var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-Table-row:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.spectrum-Table-cell {
+    padding: var(--spectrum-spacing-200) var(--spectrum-spacing-300);
+    font-size: var(--spectrum-font-size-100);
+    color: var(--spectrum-neutral-content-color-default);
+    border-bottom: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+    vertical-align: middle;
+}
+
+.spectrum-Table-row:last-child .spectrum-Table-cell {
+    border-bottom: none;
+}
+
+[dir="rtl"] .spectrum-Table-headCell,
+[dir="rtl"] .spectrum-Table-cell {
+    text-align: right;
+}
+
+/* ===================== SPECTRUM CARD ===================== */
+.spectrum-Card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--spectrum-background-layer-2);
+    border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+    border-radius: var(--spectrum-corner-radius-200);
+    transition:
+        border-color var(--spectrum-animation-duration-200) var(--spectrum-animation-ease-out),
+        box-shadow var(--spectrum-animation-duration-200) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-Card:hover {
+    border-color: var(--spectrum-gray-400);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.spectrum-Card-body {
+    padding: var(--spectrum-spacing-400);
+}
+
+.spectrum-Card-header {
+    padding: var(--spectrum-spacing-300) var(--spectrum-spacing-400);
+    border-bottom: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+}
+
+.spectrum-Card-footer {
+    padding: var(--spectrum-spacing-300) var(--spectrum-spacing-400);
+    border-top: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+}
+
+/* ===================== SPECTRUM DIALOG (MODAL) ===================== */
+.spectrum-Modal-wrapper {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.spectrum-Underlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+.spectrum-Dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 480px;
+    max-height: calc(100vh - 64px);
+    background-color: var(--spectrum-background-layer-2);
+    border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+    border-radius: var(--spectrum-corner-radius-200);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    animation: spectrum-dialog-fade-in var(--spectrum-animation-duration-300) var(--spectrum-animation-ease-out);
+}
+
+@keyframes spectrum-dialog-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.spectrum-Dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spectrum-spacing-400);
+    border-bottom: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+}
+
+.spectrum-Dialog-heading h2 {
+    margin: 0;
+    font-size: var(--spectrum-font-size-400);
+    font-weight: 700;
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-Dialog-content {
+    flex: 1;
+    padding: var(--spectrum-spacing-400);
+    overflow-y: auto;
+}
+
+.spectrum-Dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spectrum-spacing-100);
+    padding: var(--spectrum-spacing-300) var(--spectrum-spacing-400);
+    border-top: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+}
+
+[dir="rtl"] .spectrum-Dialog-footer {
+    flex-direction: row-reverse;
+}
+
+/* ===================== SPECTRUM SIDE NAV ===================== */
+.spectrum-SideNav {
+    list-style: none;
+    margin: 0;
+    padding: var(--spectrum-spacing-200);
+}
+
+.spectrum-SideNav-item {
+    margin-bottom: var(--spectrum-spacing-75);
+}
+
+.spectrum-SideNav-itemLink {
+    display: flex;
+    align-items: center;
+    gap: var(--spectrum-spacing-200);
+    padding: var(--spectrum-spacing-100) var(--spectrum-spacing-200);
+    border-radius: var(--spectrum-corner-radius-100);
+    font-size: var(--spectrum-font-size-100);
+    font-weight: 500;
+    color: var(--spectrum-neutral-content-color-quiet);
+    text-decoration: none;
+    transition: all var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-SideNav-itemLink:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-SideNav-itemLink.is-selected {
+    background-color: var(--spectrum-accent-background-color-default);
+    color: white;
+}
+
+.spectrum-SideNav-itemLink svg,
+.spectrum-SideNav-itemLink .icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+[dir="rtl"] .spectrum-SideNav-itemLink {
+    flex-direction: row-reverse;
+}
+
+/* ===================== SPECTRUM AVATAR ===================== */
+.spectrum-Avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--spectrum-blue-600), var(--spectrum-blue-800));
+    font-weight: 700;
+    color: white;
+    overflow: hidden;
+}
+
+.spectrum-Avatar--size50 {
+    width: 16px;
+    height: 16px;
+    font-size: 8px;
+}
+
+.spectrum-Avatar--size100 {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+}
+
+.spectrum-Avatar--size200 {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+}
+
+.spectrum-Avatar--size300 {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+}
+
+.spectrum-Avatar--size400 {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+}
+
+/* ===================== SPECTRUM BADGE ===================== */
+.spectrum-Badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    padding: 0 var(--spectrum-spacing-100);
+    border-radius: var(--spectrum-corner-radius-100);
+    font-size: var(--spectrum-font-size-50);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.spectrum-Badge--accent {
+    background-color: var(--spectrum-blue-600);
+    color: white;
+}
+
+.spectrum-Badge--positive {
+    background-color: var(--spectrum-green-600);
+    color: white;
+}
+
+.spectrum-Badge--negative {
+    background-color: var(--spectrum-red-600);
+    color: white;
+}
+
+.spectrum-Badge--notice {
+    background-color: var(--spectrum-orange-600);
+    color: white;
+}
+
+.spectrum-Badge--neutral {
+    background-color: var(--spectrum-gray-400);
+    color: white;
+}
+
+/* ===================== SPECTRUM DIVIDER ===================== */
+.spectrum-Divider {
+    border: none;
+    height: var(--spectrum-border-width-100);
+    background-color: var(--spectrum-gray-300);
+    margin: var(--spectrum-spacing-300) 0;
+}
+
+.spectrum-Divider--sizeS {
+    height: 1px;
+}
+
+.spectrum-Divider--sizeM {
+    height: 2px;
+}
+
+.spectrum-Divider--sizeL {
+    height: 4px;
+}
+
+/* ===================== LAYOUT - ADMIN PANEL ===================== */
+.spectrum-Shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.spectrum-Rail {
+    width: 256px;
+    background-color: var(--spectrum-gray-75);
+    border-right: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+    flex-shrink: 0;
+}
+
+.spectrum-Rail-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spectrum-spacing-200);
+    padding: var(--spectrum-spacing-300) var(--spectrum-spacing-300);
+    border-bottom: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+}
+
+.spectrum-Rail-logo {
+    font-size: var(--spectrum-font-size-400);
+    font-weight: 700;
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-Main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.spectrum-TopBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--spectrum-spacing-400);
+    height: 48px;
+    background-color: var(--spectrum-background-layer-2);
+    border-bottom: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+}
+
+.spectrum-Content {
+    flex: 1;
+    padding: var(--spectrum-spacing-400);
+    overflow-y: auto;
+}
+
+.spectrum-PageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spectrum-spacing-400);
+}
+
+/* ===================== LANGUAGE SWITCHER ===================== */
+.spectrum-LangSwitcher {
+    display: flex;
+    gap: var(--spectrum-spacing-75);
+}
+
+.spectrum-LangSwitcher-btn {
+    padding: var(--spectrum-spacing-75) var(--spectrum-spacing-200);
+    border: var(--spectrum-border-width-100) solid var(--spectrum-gray-400);
+    border-radius: var(--spectrum-corner-radius-100);
+    font-size: var(--spectrum-font-size-75);
+    font-weight: 600;
+    color: var(--spectrum-neutral-content-color-quiet);
+    background-color: transparent;
+    cursor: pointer;
+    transition: all var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-LangSwitcher-btn:hover {
+    border-color: var(--spectrum-gray-500);
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-LangSwitcher-btn.is-selected {
+    background-color: var(--spectrum-accent-background-color-default);
+    border-color: var(--spectrum-accent-background-color-default);
+    color: white;
+}
+
+/* ===================== USER MENU ===================== */
+.spectrum-UserMenu {
+    display: flex;
+    align-items: center;
+    gap: var(--spectrum-spacing-200);
+    padding: var(--spectrum-spacing-75) var(--spectrum-spacing-200);
+    background-color: var(--spectrum-gray-200);
+    border-radius: var(--spectrum-corner-radius-100);
+}
+
+.spectrum-UserMenu-name {
+    font-size: var(--spectrum-font-size-100);
+    font-weight: 500;
+    color: var(--spectrum-neutral-content-color-default);
+}
+
+.spectrum-UserMenu-logout {
+    font-size: var(--spectrum-font-size-75);
+    font-weight: 600;
+    color: var(--spectrum-red-600);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--spectrum-animation-duration-100) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-UserMenu-logout:hover {
+    color: var(--spectrum-red-700);
+}
+
+/* ===================== STAT CARD ===================== */
+.spectrum-StatCard {
+    background-color: var(--spectrum-background-layer-2);
+    border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+    border-radius: var(--spectrum-corner-radius-200);
+    padding: var(--spectrum-spacing-400);
+    transition: all var(--spectrum-animation-duration-200) var(--spectrum-animation-ease-out);
+}
+
+.spectrum-StatCard:hover {
+    border-color: var(--spectrum-gray-400);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.spectrum-StatCard-value {
+    font-size: var(--spectrum-font-size-800);
+    font-weight: 700;
+    color: var(--spectrum-neutral-content-color-default);
+    line-height: 1;
+}
+
+.spectrum-StatCard-label {
+    font-size: var(--spectrum-font-size-75);
+    color: var(--spectrum-neutral-content-color-quiet);
+    margin-top: var(--spectrum-spacing-100);
+}
+
+.spectrum-StatCard-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--spectrum-corner-radius-200);
+    margin-bottom: var(--spectrum-spacing-200);
+}
+
+.spectrum-StatCard-icon--accent {
+    background-color: rgba(20, 122, 243, 0.15);
+    color: var(--spectrum-blue-600);
+}
+
+.spectrum-StatCard-icon--positive {
+    background-color: rgba(45, 189, 89, 0.15);
+    color: var(--spectrum-green-600);
+}
+
+.spectrum-StatCard-icon--negative {
+    background-color: rgba(236, 91, 98, 0.15);
+    color: var(--spectrum-red-600);
+}
+
+.spectrum-StatCard-icon--notice {
+    background-color: rgba(237, 142, 0, 0.15);
+    color: var(--spectrum-orange-600);
+}
+
+/* ===================== BACKWARDS COMPATIBILITY ===================== */
+/* Keep old class names working */
+.spectrum-btn-primary {
+    @extend .spectrum-Button;
+    @extend .spectrum-Button--fill;
+    @extend .spectrum-Button--accent;
+    @extend .spectrum-Button--sizeM;
+}
+
+.spectrum-btn-secondary {
+    @extend .spectrum-Button;
+    @extend .spectrum-Button--outline;
+    @extend .spectrum-Button--secondary;
+    @extend .spectrum-Button--sizeM;
+}
+
+.spectrum-btn-danger {
+    @extend .spectrum-Button;
+    @extend .spectrum-Button--fill;
+    @extend .spectrum-Button--negative;
+    @extend .spectrum-Button--sizeM;
+}
+
+.spectrum-input {
+    @extend .spectrum-Textfield-input;
+}
+
+.spectrum-select {
+    @extend .spectrum-Picker-trigger;
+}
+
+.spectrum-label {
+    @extend .spectrum-FieldLabel;
+}
+
+.spectrum-table {
+    @extend .spectrum-Table;
+}
+
+.spectrum-table th {
+    @extend .spectrum-Table-headCell;
+}
+
+.spectrum-table td {
+    @extend .spectrum-Table-cell;
+}
+
+.spectrum-card {
+    @extend .spectrum-Card;
+}
+
+.spectrum-modal {
+    @extend .spectrum-Dialog;
+}
+
+.spectrum-modal-header {
+    @extend .spectrum-Dialog-heading;
+}
+
+.spectrum-modal-body {
+    @extend .spectrum-Dialog-content;
+}
+
+.spectrum-modal-footer {
+    @extend .spectrum-Dialog-footer;
+}
+
+.spectrum-modal-overlay {
+    @extend .spectrum-Underlay;
+}
+
+.spectrum-sidebar {
+    @extend .spectrum-Rail;
+}
+
+.spectrum-sidebar-item {
+    @extend .spectrum-SideNav-itemLink;
+}
+
+.spectrum-sidebar-item.active {
+    @extend .spectrum-SideNav-itemLink.is-selected;
+}
+
+.spectrum-header {
+    @extend .spectrum-TopBar;
+}
+
+.spectrum-badge {
+    @extend .spectrum-Badge;
+}
+
+.spectrum-badge-success {
+    @extend .spectrum-Badge--positive;
+}
+
+.spectrum-badge-warning {
+    @extend .spectrum-Badge--notice;
+}
+
+.spectrum-badge-danger {
+    @extend .spectrum-Badge--negative;
+}
+
+.spectrum-badge-info {
+    @extend .spectrum-Badge--accent;
+}
+
+.spectrum-lang-btn {
+    @extend .spectrum-LangSwitcher-btn;
+}
+
+.spectrum-lang-btn.active {
+    @extend .spectrum-LangSwitcher-btn.is-selected;
+}
+
+.spectrum-stat-card {
+    @extend .spectrum-StatCard;
+}
+
+.spectrum-stat-value {
+    @extend .spectrum-StatCard-value;
+}
+
+.spectrum-stat-label {
+    @extend .spectrum-StatCard-label;
+}
+
+/* ===================== ANIMATION utilities ===================== */
+.spectrum-animate-in {
+    animation: spectrum-fade-in var(--spectrum-animation-duration-200) var(--spectrum-animation-ease-out);
+}
+
+@keyframes spectrum-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

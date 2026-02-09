@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ __('app.admin_panel') }} - El Dalil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="spectrum-dark">
+    <div class="spectrum-Shell">
+        <!-- Sidebar -->
+        <aside class="spectrum-Rail">
+            <div class="spectrum-Rail-header">
+                <svg class="w-8 h-8 text-[var(--spectrum-blue-600)]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span class="spectrum-Rail-logo">El Dalil</span>
+            </div>
+            
+            <nav class="spectrum-SideNav">
+                <div class="spectrum-SideNav-item">
+                    <a href="{{ route('admin.dashboard') }}" 
+                       class="spectrum-SideNav-itemLink {{ request()->routeIs('admin.dashboard') ? 'is-selected' : '' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        {{ __('app.dashboard') }}
+                    </a>
+                </div>
+
+                <!-- Geography Section -->
+                <div class="mt-6 mb-2 px-3">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-[var(--spectrum-gray-600)]">
+                        {{ __('geography.geography') }}
+                    </span>
+                </div>
+
+                <div class="spectrum-SideNav-item">
+                    <a href="{{ route('admin.geography.provinces') }}" 
+                       class="spectrum-SideNav-itemLink {{ request()->routeIs('admin.geography.provinces') ? 'is-selected' : '' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        {{ __('geography.provinces') }}
+                    </a>
+                </div>
+
+                <div class="spectrum-SideNav-item">
+                    <a href="{{ route('admin.geography.areas') }}" 
+                       class="spectrum-SideNav-itemLink {{ request()->routeIs('admin.geography.areas') ? 'is-selected' : '' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                        {{ __('geography.areas') }}
+                    </a>
+                </div>
+
+                <div class="spectrum-SideNav-item">
+                    <a href="{{ route('admin.geography.centers') }}" 
+                       class="spectrum-SideNav-itemLink {{ request()->routeIs('admin.geography.centers') ? 'is-selected' : '' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                        {{ __('geography.centers') }}
+                    </a>
+                </div>
+
+                <div class="spectrum-SideNav-item">
+                    <a href="{{ route('admin.geography.streets') }}" 
+                       class="spectrum-SideNav-itemLink {{ request()->routeIs('admin.geography.streets') ? 'is-selected' : '' }}">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                        {{ __('geography.streets') }}
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="spectrum-Main">
+            <!-- Top Bar -->
+            <header class="spectrum-TopBar">
+                <div class="flex items-center gap-4">
+                    <h1 class="spectrum-Heading spectrum-Heading--sizeS">{{ __('app.admin_panel') }}</h1>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <!-- Language Switcher -->
+                    <div class="spectrum-LangSwitcher">
+                        <a href="{{ route('language.switch', 'ar') }}" 
+                           class="spectrum-LangSwitcher-btn {{ app()->getLocale() == 'ar' ? 'is-selected' : '' }}">
+                            عربي
+                        </a>
+                        <a href="{{ route('language.switch', 'en') }}" 
+                           class="spectrum-LangSwitcher-btn {{ app()->getLocale() == 'en' ? 'is-selected' : '' }}">
+                            EN
+                        </a>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="spectrum-UserMenu">
+                        <div class="spectrum-Avatar spectrum-Avatar--size300">
+                            {{ substr(auth()->user()->name, 0, 1) }}
+                        </div>
+                        <span class="spectrum-UserMenu-name">{{ auth()->user()->name }}</span>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="spectrum-UserMenu-logout">
+                                {{ __('auth.logout') }}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="spectrum-Content">
+                {{ $slot }}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

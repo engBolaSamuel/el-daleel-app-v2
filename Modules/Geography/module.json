@@ -1,0 +1,11 @@
+{
+    "name": "Geography",
+    "alias": "geography",
+    "description": "Geography Module",
+    "keywords": [],
+    "priority": 0,
+    "providers": [],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

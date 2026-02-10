@@ -1,0 +1,11 @@
+{
+    "name": "Recruitment",
+    "alias": "recruitment",
+    "description": "Recruitment and Job Management Module",
+    "keywords": [],
+    "priority": 0,
+    "providers": [],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('merchant_jobs', function (Blueprint $table) {
             $table->id();
-            $table.foreignId('merchant_id')->constrained('merchants')->onDelete('cascade');
+            $table->foreignId('merchant_id')->constrained('merchants')->onDelete('cascade');
             $table->string('title');
             $table->text('description')->nullable();
             $table->boolean('is_active')->default(true);

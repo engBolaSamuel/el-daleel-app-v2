@@ -6,9 +6,11 @@ use Illuminate\Support\Facades\App;
 use App\Livewire\Dashboard;
 use App\Livewire\Auth\Login;
 
-Route::get('/', function () {
-    return redirect('/admin');
-});
+// Public Routes
+Route::get('/', \App\Livewire\Public\Home::class)->name('home');
+Route::get('/search', \App\Livewire\Public\Search::class)->name('public.search');
+Route::get('/merchant/{id}', \App\Livewire\Public\MerchantDetail::class)->name('public.merchant.show');
+Route::get('/jobs', \App\Livewire\Public\JobIndex::class)->name('public.jobs');
 
 Route::get('/lang/{locale}', function (string $locale) {
     if (! in_array($locale, ['en', 'es', 'fr'])) {
@@ -30,6 +32,12 @@ Route::get('/language/{locale}', function ($locale) {
 
 // Authentication Routes
 Route::get('/login', Login::class)->name('login');
+Route::get('/register', \App\Livewire\Auth\Register::class)->name('register');
+
+// Protected User Routes
+Route::middleware(['auth'])->group(function () {
+    Route::get('/user/dashboard', \App\Livewire\User\Dashboard::class)->name('user.dashboard');
+});
 
 // Protected Admin Routes
 Route::middleware(['auth'])->group(function () {
@@ -45,6 +53,14 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/admin/catalog/categories', \App\Livewire\Catalog\CategoryIndex::class)->name('admin.catalog.categories');
     Route::get('/admin/catalog/sub-categories', \App\Livewire\Catalog\SubCategoryIndex::class)->name('admin.catalog.sub-categories');
     Route::get('/admin/catalog/merchants', \App\Livewire\Catalog\MerchantIndex::class)->name('admin.catalog.merchants');
+
+    // Sales Routes
+    Route::get('/admin/sales/orders', \App\Livewire\Sales\OrderIndex::class)->name('admin.sales.orders.index');
+    Route::get('/admin/sales/orders/{id}', \App\Livewire\Sales\OrderShow::class)->name('admin.sales.orders.show');
+
+    // Recruitment Routes
+    Route::get('/admin/recruitment/jobs', \App\Livewire\Recruitment\JobIndex::class)->name('admin.recruitment.jobs.index');
+    Route::get('/admin/recruitment/jobs/{id}', \App\Livewire\Recruitment\JobShow::class)->name('admin.recruitment.jobs.show');
     
     Route::post('/logout', function () {
         auth()->logout();

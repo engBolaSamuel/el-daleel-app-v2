@@ -25,7 +25,14 @@ class Login extends Component
         if (Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
             request()->session()->regenerate();
             
-            return $this->redirect('/admin', navigate: true);
+            // Redirect based on role
+            // For now, let's assume if email is admin@admin.com -> Admin
+            // In real app, check $user->role or is_admin
+            if (Auth::user()->email === 'admin@admin.com') {
+                return $this->redirect('/admin', navigate: true);
+            }
+            
+            return $this->redirect(route('home'), navigate: true);
         }
 
         $this->addError('email', 'The provided credentials do not match our records.');

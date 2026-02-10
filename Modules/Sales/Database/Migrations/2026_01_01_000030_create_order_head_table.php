@@ -14,6 +14,8 @@ return new class extends Migration
             $table->foreignId('merchant_id')->constrained('merchants')->onDelete('cascade');
             $table->decimal('grand_total', 10, 2);
             $table->enum('status', ['pending', 'processing', 'shipped', 'delivered', 'cancelled'])->default('pending');
+            $table->enum('payment_status', ['pending', 'paid', 'failed', 'refunded'])->default('pending');
+            $table->text('shipping_address')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

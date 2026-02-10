@@ -1,0 +1,19 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Modules\Catalog\Models\Category;
+
+Route::get('/', function () {
+    return view('layouts::app');
+});
+
+Route::get('/db-test', function () {
+    try {
+        \DB::connection()->getPdo();
+        return 'Connected to Database: ' . \DB::connection()->getDatabaseName();
+    } catch (\Exception $e) {
+        return 'Database Error: ' . $e->getMessage();
+    }
+});
+
+// ... existing routes ...

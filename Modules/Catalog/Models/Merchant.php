@@ -40,4 +40,16 @@ class Merchant extends Model
     {
         return $this->hasMany(Product::class, 'merchant_id');
     }
+
+    public function mainCategory()
+    {
+        return $this->hasOneThrough(
+            Category::class,
+            SubCategory::class,
+            'id', // Foreign key on sub_categories table...
+            'id', // Foreign key on categories table...
+            'sub_category_id', // Local key on merchants table...
+            'category_id' // Local key on sub_categories table...
+        );
+    }
 }

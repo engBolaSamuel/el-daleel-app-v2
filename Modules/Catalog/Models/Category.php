@@ -23,4 +23,9 @@ class Category extends Model
     {
         return $this->hasMany(SubCategory::class, 'category_id');
     }
+
+    public function merchants()
+    {
+        return $this->hasManyThrough(Merchant::class, SubCategory::class);
+    }
 }

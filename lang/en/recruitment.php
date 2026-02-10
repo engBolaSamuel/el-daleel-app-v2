@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'jobs' => 'Jobs',
+    'manage_jobs' => 'Manage job postings and applications',
+    'id' => 'ID',
+    'title' => 'Title',
+    'merchant' => 'Merchant',
+    'applications' => 'Applications',
+    'status' => 'Status',
+    'created_at' => 'Created At',
+    'actions' => 'Actions',
+    'view' => 'View Details',
+    'no_jobs' => 'No jobs found.',
+    'job_details' => 'Job Details',
+    'description' => 'Description',
+    'is_active' => 'Active',
+    'active' => 'Active',
+    'inactive' => 'Inactive',
+    'applicant' => 'Applicant',
+    'cv' => 'CV',
+    'applied_date' => 'Applied Date',
+    'back_to_list' => 'Back to Jobs',
+    'no_applications' => 'No applications yet.',
+];

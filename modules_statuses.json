@@ -1,4 +1,6 @@
 {
     "Geography": true,
-    "Catalog": true
+    "Catalog": true,
+    "Sales": true,
+    "Recruitment": true
 }

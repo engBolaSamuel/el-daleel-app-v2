@@ -20,7 +20,7 @@
             <div class="flex flex-wrap gap-4 items-end">
                 <!-- Province Filter -->
                 <div class="spectrum-Picker flex-1 min-w-[180px]">
-                    <label class="spectrum-FieldLabel">{{ __('geography.province') }} <span class="text-[var(--spectrum-red-600)]">*</span></label>
+                    <label class="spectrum-FieldLabel">{{ __('geography.province') }} <span class="text-(--spectrum-red-600)">*</span></label>
                     <select wire:model.live="provinceFilter" class="spectrum-Picker-trigger">
                         <option value="">{{ __('geography.select_province_first') }}</option>
                         @foreach($provinces as $province)
@@ -29,12 +29,12 @@
                     </select>
                 </div>
                 <!-- Arrow -->
-                <div class="flex items-center pb-2 flex-shrink-0 px-2">
+                <div class="flex items-center pb-2 shrink-0 px-2">
                     <span style="font-size: 28px; color: #0d66d0; transform: scaleX({{ app()->getLocale() == 'ar' ? '-1' : '1' }});">➜</span>
                 </div>
                 <!-- Area Filter -->
                 <div class="spectrum-Picker flex-1 min-w-[180px]">
-                    <label class="spectrum-FieldLabel">{{ __('geography.area') }} <span class="text-[var(--spectrum-red-600)]">*</span></label>
+                    <label class="spectrum-FieldLabel">{{ __('geography.area') }} <span class="text-(--spectrum-red-600)">*</span></label>
                     <select wire:model.live="areaFilter" class="spectrum-Picker-trigger" {{ !$provinceFilter ? 'disabled' : '' }}>
                         <option value="">{{ $provinceFilter ? __('geography.select_area_first') : __('geography.select_province') }}</option>
                         @foreach($areas as $area)
@@ -43,12 +43,12 @@
                     </select>
                 </div>
                 <!-- Arrow -->
-                <div class="flex items-center pb-2 flex-shrink-0 px-2">
+                <div class="flex items-center pb-2 shrink-0 px-2">
                     <span style="font-size: 28px; color: #0d66d0; transform: scaleX({{ app()->getLocale() == 'ar' ? '-1' : '1' }});">➜</span>
                 </div>
                 <!-- Center Filter -->
                 <div class="spectrum-Picker flex-1 min-w-[180px]">
-                    <label class="spectrum-FieldLabel">{{ __('geography.center') }} <span class="text-[var(--spectrum-red-600)]">*</span></label>
+                    <label class="spectrum-FieldLabel">{{ __('geography.center') }} <span class="text-(--spectrum-red-600)">*</span></label>
                     <select wire:model.live="centerFilter" class="spectrum-Picker-trigger" {{ !$areaFilter ? 'disabled' : '' }}>
                         <option value="">{{ $areaFilter ? __('geography.select_center_first') : __('geography.select_area_first') }}</option>
                         @foreach($centers as $center)
@@ -65,10 +65,10 @@
         @if(!$centerFilter)
             <!-- No Center Selected Message -->
             <div class="py-16 text-center">
-                <svg class="w-16 h-16 mx-auto mb-4 text-[var(--spectrum-gray-500)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-16 h-16 mx-auto mb-4 text-(--spectrum-gray-500)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
                 </svg>
-                <h3 class="spectrum-Heading spectrum-Heading--sizeM text-[var(--spectrum-gray-600)]">{{ __('geography.select_center_to_view_streets') }}</h3>
+                <h3 class="spectrum-Heading spectrum-Heading--sizeM text-(--spectrum-gray-600)">{{ __('geography.select_center_to_view_streets') }}</h3>
                 <p class="spectrum-Body spectrum-Body--secondary mt-2">{{ __('geography.choose_province_area_center') }}</p>
             </div>
         @else
@@ -109,7 +109,7 @@
                                     </button>
                                     <button wire:click="delete({{ $street->id }})" 
                                             wire:confirm="{{ __('geography.confirm_delete') }}"
-                                            class="spectrum-ActionButton text-[var(--spectrum-red-600)]" title="{{ __('geography.delete') }}">
+                                            class="spectrum-ActionButton text-(--spectrum-red-600)" title="{{ __('geography.delete') }}">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                                         </svg>
@@ -119,7 +119,7 @@
                         </tr>
                     @empty
                         <tr class="spectrum-Table-row">
-                            <td colspan="7" class="spectrum-Table-cell text-center py-8 text-[var(--spectrum-gray-600)]">
+                            <td colspan="7" class="spectrum-Table-cell text-center py-8 text-(--spectrum-gray-600)">
                                 {{ __('geography.no_streets') }}
                             </td>
                         </tr>
@@ -129,7 +129,7 @@
             
             <!-- Pagination -->
             @if($streets && $streets->hasPages())
-                <div class="p-4 border-t border-[var(--spectrum-gray-300)]">
+                <div class="p-4 border-t border-(--spectrum-gray-300)">
                     {{ $streets->links() }}
                 </div>
             @endif
@@ -151,16 +151,39 @@
                 </div>
                 <form wire:submit="save">
                     <div class="spectrum-Dialog-content space-y-4">
+                        <!-- Province (Form) -->
                         <div class="spectrum-Picker">
-                            <label class="spectrum-FieldLabel">{{ __('geography.center') }}</label>
-                            <select wire:model="center_id" class="spectrum-Picker-trigger">
-                                <option value="">{{ __('geography.select_center') }}</option>
-                                @foreach(\Modules\Geography\Models\Center::with('area.province')->get() as $center)
-                                    <option value="{{ $center->id }}">{{ $center->area->province->name_en }} → {{ $center->area->name_en }} → {{ $center->name_en }}</option>
+                            <label class="spectrum-FieldLabel">{{ __('geography.province') }} <span class="text-(--spectrum-red-600)">*</span></label>
+                            <select wire:model.live="formProvinceId" class="spectrum-Picker-trigger">
+                                <option value="">{{ __('geography.select_province') }}</option>
+                                @foreach($provinces as $province)
+                                    <option value="{{ $province->id }}">{{ $province->name_en }} - {{ $province->name_ar }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Area (Form) -->
+                        <div class="spectrum-Picker">
+                            <label class="spectrum-FieldLabel">{{ __('geography.area') }} <span class="text-(--spectrum-red-600)">*</span></label>
+                            <select wire:model.live="formAreaId" class="spectrum-Picker-trigger" {{ !$formProvinceId ? 'disabled' : '' }}>
+                                <option value="">{{ $formProvinceId ? __('geography.select_area') : __('geography.select_province_first') }}</option>
+                                @foreach($formAreas as $area)
+                                    <option value="{{ $area->id }}">{{ $area->name_en }} - {{ $area->name_ar }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <!-- Center (Form) -->
+                        <div class="spectrum-Picker">
+                            <label class="spectrum-FieldLabel">{{ __('geography.center') }} <span class="text-(--spectrum-red-600)">*</span></label>
+                            <select wire:model="center_id" class="spectrum-Picker-trigger" {{ !$formAreaId ? 'disabled' : '' }}>
+                                <option value="">{{ $formAreaId ? __('geography.select_center') : __('geography.select_area_first') }}</option>
+                                @foreach($formCenters as $center)
+                                    <option value="{{ $center->id }}">{{ $center->name_en }} - {{ $center->name_ar }}</option>
                                 @endforeach
                             </select>
                             @error('center_id') 
-                                <span class="text-[var(--spectrum-red-600)] text-sm mt-1">{{ $message }}</span>
+                                <span class="text-(--spectrum-red-600) text-sm mt-1">{{ $message }}</span>
                             @enderror
                         </div>
                         <div class="spectrum-Textfield">
@@ -169,7 +192,7 @@
                                    class="spectrum-Textfield-input" 
                                    placeholder="{{ __('geography.enter_name_en') }}">
                             @error('name_en') 
-                                <span class="text-[var(--spectrum-red-600)] text-sm mt-1">{{ $message }}</span>
+                                <span class="text-(--spectrum-red-600) text-sm mt-1">{{ $message }}</span>
                             @enderror
                         </div>
                         <div class="spectrum-Textfield">
@@ -178,7 +201,7 @@
                                    class="spectrum-Textfield-input" 
                                    placeholder="{{ __('geography.enter_name_ar') }}">
                             @error('name_ar') 
-                                <span class="text-[var(--spectrum-red-600)] text-sm mt-1">{{ $message }}</span>
+                                <span class="text-(--spectrum-red-600) text-sm mt-1">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>

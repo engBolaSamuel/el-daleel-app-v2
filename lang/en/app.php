@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'admin_panel' => 'Admin Panel',
+    'dashboard' => 'Dashboard',
+    'welcome_message' => 'Welcome to the Admin Panel',
+    'home' => 'Home',
+    'search' => 'Search',
+    'login' => 'Login',
+    'register' => 'Register',
+    'profile' => 'Profile',
+    'settings' => 'Settings',
+    'explore' => 'Explore',
+    'jobs' => 'Jobs',
+    'discover_best_local_businesses' => 'Discover the Best Local Businesses',
+    'find_top_rated_merchants' => 'Find top-rated merchants, services, and job opportunities in your area.',
+    'search_placeholder' => 'What are you looking for? (e.g. Restaurants, Plumber...)',
+    'popular_categories' => 'Popular Categories',
+    'merchants_count' => 'Merchants',
+    'new_on_el_daleel' => 'New on El Daleel',
+    'view_profile' => 'View Profile',
+    'no_description' => 'No description available',
+    'rights_reserved' => 'All rights reserved.',
+    'copyright' => 'El Daleel',
+];

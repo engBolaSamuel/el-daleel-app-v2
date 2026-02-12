@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'sales' => 'Sales',
     'orders' => 'Orders',
     'manage_orders' => 'Manage and track customer orders',
     'id' => 'Order ID',

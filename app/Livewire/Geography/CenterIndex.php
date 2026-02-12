@@ -25,6 +25,8 @@ class CenterIndex extends Component
     public $name_en = '';
     public $name_ar = '';
 
+    public $formProvinceId = '';
+
     protected $rules = [
         'area_id' => 'required|exists:areas,id',
         'name_en' => 'required|string|max:255',
@@ -37,6 +39,11 @@ class CenterIndex extends Component
         $this->resetPage(); 
     }
     public function updatingAreaFilter() { $this->resetPage(); }
+
+    public function updatedFormProvinceId()
+    {
+        $this->area_id = '';
+    }
 
     public function create()
     {
@@ -59,6 +66,10 @@ class CenterIndex extends Component
         $this->area_id = $center->area_id;
         $this->name_en = $center->name_en;
         $this->name_ar = $center->name_ar;
+        
+        // Pre-fill cascading dropdowns
+        $this->formProvinceId = $center->area->province_id;
+        
         $this->showModal = true;
         $this->editMode = true;
     }
@@ -107,6 +118,7 @@ class CenterIndex extends Component
     {
         $this->centerId = null;
         $this->area_id = '';
+        $this->formProvinceId = '';
         $this->name_en = '';
         $this->name_ar = '';
         $this->resetErrorBag();
@@ -131,7 +143,7 @@ class CenterIndex extends Component
 
         $provinces = Province::orderBy('name_en')->get();
         
-        // Filter areas by selected province
+        // Filter areas by selected province (Table)
         $areas = collect();
         if ($this->provinceFilter) {
             $areas = Area::where('province_id', $this->provinceFilter)
@@ -139,6 +151,14 @@ class CenterIndex extends Component
                 ->get();
         }
 
-        return view('livewire.geography.center-index', compact('centers', 'areas', 'provinces'));
+        // Filter areas by selected province (Form)
+        $formAreas = collect();
+        if ($this->formProvinceId) {
+            $formAreas = Area::where('province_id', $this->formProvinceId)
+                ->orderBy('name_en')
+                ->get();
+        }
+
+        return view('livewire.geography.center-index', compact('centers', 'areas', 'provinces', 'formAreas'));
     }
 }

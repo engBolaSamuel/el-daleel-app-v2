@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'catalog' => 'Catalog',
     'categories' => 'Categories',
     'sub_categories' => 'Sub Categories',
     'merchants' => 'Merchants',

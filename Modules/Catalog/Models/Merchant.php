@@ -52,4 +52,9 @@ class Merchant extends Model
             'category_id' // Local key on sub_categories table...
         );
     }
+
+    public function jobs()
+    {
+        return $this->hasMany(\Modules\Recruitment\Models\Job::class, 'merchant_id');
+    }
 }

@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'admin_panel' => 'لوحة التحكم',
+    'dashboard' => 'الرئيسية',
+    'welcome_message' => 'مرحباً بك في لوحة التحكم',
+    'home' => 'الرئيسية',
+    'search' => 'بحث',
+    'login' => 'تسجيل الدخول',
+    'register' => 'تسجيل جديد',
+    'profile' => 'الملف الشخصي',
+    'settings' => 'الإعدادات',
+    'explore' => 'استكشف',
+    'jobs' => 'وظائف',
+    'discover_best_local_businesses' => 'اكتشف أفضل الأعمال المحلية',
+    'find_top_rated_merchants' => 'اعثر على أفضل التجار والخدمات وفرص العمل في منطقتك.',
+    'search_placeholder' => 'عما تبحث؟ (مثال: مطاعم، سباك...)',
+    'popular_categories' => 'الفئات الشائعة',
+    'merchants_count' => 'تاجر',
+    'new_on_el_daleel' => 'جديد على الدليل',
+    'view_profile' => 'عرض الملف',
+    'no_description' => 'لا يوجد وصف متاح',
+    'rights_reserved' => 'جميع الحقوق محفوظة.',
+    'copyright' => 'الدليل',
+];

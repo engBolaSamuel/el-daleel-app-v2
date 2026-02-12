@@ -23,9 +23,8 @@ class StreetIndex extends Component
     public $editMode = false;
     public $editingId = null;
     public $streetId;
-    public $center_id = '';
-    public $name_en = '';
-    public $name_ar = '';
+    public $formProvinceId = '';
+    public $formAreaId = '';
 
     protected $rules = [
         'center_id' => 'required|exists:centers,id',
@@ -44,6 +43,17 @@ class StreetIndex extends Component
         $this->resetPage(); 
     }
     public function updatingCenterFilter() { $this->resetPage(); }
+
+    public function updatedFormProvinceId()
+    {
+        $this->formAreaId = '';
+        $this->center_id = '';
+    }
+
+    public function updatedFormAreaId()
+    {
+        $this->center_id = '';
+    }
 
     public function create()
     {
@@ -66,6 +76,11 @@ class StreetIndex extends Component
         $this->center_id = $street->center_id;
         $this->name_en = $street->name_en;
         $this->name_ar = $street->name_ar;
+
+        // Pre-fill cascading dropdowns
+        $this->formAreaId = $street->center->area_id;
+        $this->formProvinceId = $street->center->area->province_id;
+
         $this->showModal = true;
         $this->editMode = true;
     }
@@ -114,6 +129,8 @@ class StreetIndex extends Component
     {
         $this->streetId = null;
         $this->center_id = '';
+        $this->formAreaId = '';
+        $this->formProvinceId = '';
         $this->name_en = '';
         $this->name_ar = '';
         $this->resetErrorBag();
@@ -137,7 +154,7 @@ class StreetIndex extends Component
 
         $provinces = Province::orderBy('name_en')->get();
         
-        // Cascading filters
+        // Cascading filters for Table
         $areas = collect();
         if ($this->provinceFilter) {
             $areas = Area::where('province_id', $this->provinceFilter)
@@ -152,6 +169,21 @@ class StreetIndex extends Component
                 ->get();
         }
 
-        return view('livewire.geography.street-index', compact('streets', 'centers', 'areas', 'provinces'));
+        // Cascading options for Modal Form
+        $formAreas = collect();
+        if ($this->formProvinceId) {
+            $formAreas = Area::where('province_id', $this->formProvinceId)
+                ->orderBy('name_en')
+                ->get();
+        }
+
+        $formCenters = collect();
+        if ($this->formAreaId) {
+            $formCenters = Center::where('area_id', $this->formAreaId)
+                ->orderBy('name_en')
+                ->get();
+        }
+
+        return view('livewire.geography.street-index', compact('streets', 'centers', 'areas', 'provinces', 'formAreas', 'formCenters'));
     }
 }

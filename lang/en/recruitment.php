@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'recruitment' => 'Recruitment',
     'jobs' => 'Jobs',
     'manage_jobs' => 'Manage job postings and applications',
     'id' => 'ID',
@@ -22,4 +23,13 @@ return [
     'applied_date' => 'Applied Date',
     'back_to_list' => 'Back to Jobs',
     'no_applications' => 'No applications yet.',
+    'find_your_dream_job' => 'Find Your Dream Job',
+    'browse_opportunities' => 'Browse the latest opportunities from top local merchants.',
+    'search_jobs_placeholder' => 'Search by Job Title or Company...',
+    'apply' => 'Apply',
+    'apply_for_job' => 'Apply for Job',
+    'location_na' => 'Location N/A',
+    'submit_application' => 'Submit Application',
+    'cancel' => 'Cancel',
+    'upload_cv' => 'Upload CV (PDF, DOC)',
 ];

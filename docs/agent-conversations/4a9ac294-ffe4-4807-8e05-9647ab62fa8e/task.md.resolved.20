@@ -1,0 +1,50 @@
+# Task: Fix Missing Translations and UI Issues
+
+- [x] Create [lang/en/app.php](file:///c:/Users/bolas/Herd/ElDaleel/lang/en/app.php) and [lang/ar/app.php](file:///c:/Users/bolas/Herd/ElDaleel/lang/ar/app.php) <!-- id: 38 -->
+- [x] Add missing module title keys to [catalog.php](file:///c:/Users/bolas/Herd/ElDaleel/lang/ar/catalog.php), [sales.php](file:///c:/Users/bolas/Herd/ElDaleel/lang/ar/sales.php), [recruitment.php](file:///c:/Users/bolas/Herd/ElDaleel/lang/en/recruitment.php) <!-- id: 39 -->
+- [x] Update [job-index.blade.php](file:///c:/Users/bolas/Herd/ElDaleel/resources/views/livewire/public/job-index.blade.php) for Dark Mode and Button Styling <!-- id: 40 -->
+- [x] Verify fixes with Tests and Tinker <!-- id: 41 -->
+- [x] Fix Arabic Locale Persistence <!-- id: 42 -->
+    - [x] Verify Middleware presence <!-- id: 43 -->
+    - [x] Audit Views for Hardcoded Strings <!-- id: 44 -->
+    - [x] Update [app.php](file:///c:/Users/bolas/Herd/ElDaleel/lang/en/app.php) and [recruitment.php](file:///c:/Users/bolas/Herd/ElDaleel/lang/en/recruitment.php) with new keys <!-- id: 45 -->
+    - [x] Localize [public.blade.php](file:///c:/Users/bolas/Herd/ElDaleel/resources/views/components/layouts/public.blade.php) <!-- id: 46 -->
+    - [x] Localize [home.blade.php](file:///c:/Users/bolas/Herd/ElDaleel/resources/views/livewire/public/home.blade.php) <!-- id: 47 -->
+    - [x] Localize [job-index.blade.php](file:///c:/Users/bolas/Herd/ElDaleel/resources/views/livewire/public/job-index.blade.php) <!-- id: 48 -->
+- [x] Fix Pagination Localization & RTL <!-- id: 49 -->
+    - [x] Check/Publish Pagination Views <!-- id: 50 -->
+    - [x] Localize "Next" and "Previous" <!-- id: 51 -->
+    - [x] Fix RTL Arrows/Layout <!-- id: 52 -->
+
+# Completed Tasks
+- [x] Analyze application logs for view-related errors <!-- id: 0 -->
+- [x] List all Livewire components in `resources/views/livewire` recursively <!-- id: 1 -->
+- [x] Check `routes/web.php` for syntax errors <!-- id: 5 -->
+- [x] Install and configure Pest <!-- id: 6 -->
+- [x] Create Pest tests to verify view rendering for all Livewire components <!-- id: 7 -->
+- [x] Run tests and fix any issues found <!-- id: 4 -->
+- [x] Update `admin.blade.php` sidebar with missing modules <!-- id: 8 -->
+    - [x] Add Catalog (Categories, Sub-categories, Merchants) <!-- id: 9 -->
+    - [x] Add Sales (Orders) <!-- id: 10 -->
+    - [x] Add Recruitment (Jobs) <!-- id: 11 -->
+- [x] Add Flash Message component to `admin.blade.php` <!-- id: 12 -->
+- [x] Verify layout rendering with `LivewireComponentsTest` <!-- id: 13 -->
+- [x] Analyze `guest.blade.php` <!-- id: 14 -->
+- [x] Analyze `public.blade.php` <!-- id: 15 -->
+- [x] Implement improvements for Guest & Public layouts <!-- id: 16 -->
+    - [x] Update `guest.blade.php` with RTL support <!-- id: 17 -->
+    - [x] Update `public.blade.php`: Remove CDN/Legacy, Unify CSS, Add Flash Message <!-- id: 18 -->
+    - [x] Verify layouts with tests <!-- id: 19 -->
+- [x] Inventory all views and components <!-- id: 20 -->
+- [x] Identify gaps in test coverage <!-- id: 21 -->
+- [x] Update `LivewireComponentsTest` with missing components <!-- id: 22 -->
+- [x] Create tests for non-Livewire views (if any) <!-- id: 23 -->
+- [x] Run full test suite and debug failures <!-- id: 24 -->
+- [x] Fix Tailwind linting issues in layouts <!-- id: 25 -->
+    - [x] Update `admin.blade.php` <!-- id: 26 -->
+    - [x] Update `guest.blade.php` <!-- id: 27 -->
+    - [x] Update `public.blade.php` <!-- id: 28 -->
+- [x] Verify changes with tests <!-- id: 29 -->
+- [x] Visual Verification in Browser <!-- id: 30 -->
+    - [x] Confirm Admin Credentials <!-- id: 30 -->
+    - [x] Perform Visual Verification <!-- id: 31 -->

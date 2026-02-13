@@ -1,0 +1,14 @@
+# Troubleshoot PHP Version Persistence
+
+- [ ] Diagnose Environment Variables
+    - [/] Check User PATH (Confirmed correct: Herd is first)
+    - [ ] Check System PATH (Suspect XAMPP is here)
+    - [ ] Check merged $env:Path order (Confirm XAMPP > Herd)
+- [ ] Apply Fix
+    - [ ] If XAMPP is in System PATH:
+        - [ ] Attempt to modify System PATH (requires admin)
+        - [ ] OR Provide User with exact steps to remove XAMPP from System PATH
+    - [ ] If XAMPP is in User PATH but "stuck":
+        - [ ] Re-verify registry update
+- [ ] Verify
+    - [ ] Run `php -v` again

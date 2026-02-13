@@ -1,0 +1,50 @@
+# Implement Catalog Module
+
+## Goal Description
+Implement the Catalog module to manage Merchants, Categories, SubCategories, and their Products/Services. This builds upon the existing database schema migrations found in `Modules/Catalog` and integrates with the Geography module (linking Merchants to Streets).
+
+## Proposed Changes
+
+### Modules/Catalog
+
+#### [NEW] Models
+- `Modules\Catalog\Models\Category` (maps to `merchants_categories`)
+- `Modules\Catalog\Models\SubCategory` (maps to `merchants_sub_categories`)
+- `Modules\Catalog\Models\Merchant` (maps to `merchants`)
+- `Modules\Catalog\Models\Product` (maps to `merchants_products_services`)
+    - All models will include `HasFactory` and `SoftDeletes`.
+
+#### [NEW] Database/Factories
+- `CategoryFactory`, `SubCategoryFactory`, `MerchantFactory`, `ProductFactory`.
+
+#### [NEW] Database/Seeders
+- `CatalogSeeder`: Populates categories, subcategories, merchants (linked to random users and streets), and products.
+
+### App/Livewire
+
+#### [NEW] Livewire Components
+- `App\Livewire\Catalog\CategoryIndex`: Manage Categories.
+- `App\Livewire\Catalog\SubCategoryIndex`: Manage SubCategories.
+- `App\Livewire\Catalog\MerchantIndex`: Manage Merchants.
+
+### Resources/Views
+
+#### [NEW] Blade Views
+- `resources/views/livewire/catalog/category-index.blade.php`
+- `resources/views/livewire/catalog/sub-category-index.blade.php`
+- `resources/views/livewire/catalog/merchant-index.blade.php`
+
+### Routes
+
+#### [MODIFY] routes/web.php
+- Register routes for the new Livewire components under the `/admin/catalog` prefix.
+
+## Verification Plan
+
+### Automated Tests
+- Run `php artisan db:seed --class=Modules\Catalog\Database\Seeders\CatalogSeeder` (after registering it).
+
+### Manual Verification
+- Access `/admin/catalog/categories` to view/create categories.
+- Access `/admin/catalog/merchants` to view merchants.
+- Verify that Merchants are correctly linked to Streets (Geography) and Users.

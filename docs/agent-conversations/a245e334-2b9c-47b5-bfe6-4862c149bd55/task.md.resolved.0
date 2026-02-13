@@ -1,0 +1,7 @@
+# Task: Install and Verify Laravel Boost
+
+- [/] Verify `laravel/boost` package installation <!-- id: 0 -->
+- [/] Update package to latest version <!-- id: 1 -->
+- [ ] Verify Artisan commands availability <!-- id: 2 -->
+- [ ] Check for configuration file (`config/boost.php`) <!-- id: 3 -->
+- [ ] Publish configuration if missing <!-- id: 4 -->

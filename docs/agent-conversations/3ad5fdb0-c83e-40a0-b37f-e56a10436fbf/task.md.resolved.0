@@ -1,0 +1,9 @@
+# View Debugging Task List
+
+- [/] Analyze application logs for view-rendering errors
+- [ ] Map out all major view directories and corresponding routes
+- [ ] Verify `layouts` (main, guest, app)
+- [ ] Verify `auth` views (login, register, pass reset)
+- [ ] Verify `dashboard` / main application views
+- [ ] Verify specific module views (found from list_dir)
+- [ ] Fix identified issues

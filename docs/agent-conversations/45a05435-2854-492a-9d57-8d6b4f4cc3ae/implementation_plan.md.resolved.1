@@ -1,0 +1,309 @@
+# Remaining Modules DTO Implementation Plan
+
+## Goal
+
+Implement strict DTO architecture for **Catalog**, **Sales**, and **Recruitment** modules, following the same pattern successfully applied to the Geography module.
+
+---
+
+## Modules Overview
+
+### Catalog Module
+- **Entities**: Category, SubCategory, Merchant, Product
+- **Complexity**: Medium-High (hierarchical relationships, cross-module dependencies)
+- **DTOs Needed**: 8 Input + 4 Output = **12 DTOs**
+
+### Sales Module  
+- **Entities**: Order, OrderItem, Transaction
+- **Complexity**: High (complex business logic, JSON fields, enums)
+- **DTOs Needed**: 6 Input + 3 Output = **9 DTOs**
+
+### Recruitment Module
+- **Entities**: Job, JobApplication
+- **Complexity**: Medium (file uploads, status enums)
+- **DTOs Needed**: 4 Input + 2 Output = **6 DTOs**
+
+**Total**: 18 Input DTOs + 9 Output DTOs = **27 DTOs**
+
+---
+
+## Implementation Order
+
+**Recommended**: Catalog → Recruitment → Sales
+
+**Rationale**:
+1. **Catalog first** - Other modules depend on it (Merchant)
+2. **Recruitment second** - Simpler than Sales, depends on Catalog
+3. **Sales last** - Most complex, depends on both Catalog and Geography
+
+---
+
+## Catalog Module Implementation
+
+### Models & Schema
+
+#### 1. Category
+**Table**: `merchants_categories`
+**Fields**: `id`, `name_en`, `name_ar`, `slug`
+**Relationships**: hasMany SubCategories
+
+#### 2. SubCategory  
+**Table**: `merchants_sub_categories`
+**Fields**: `id`, `category_id`, `name_en`, `name_ar`, `slug`
+**Relationships**: belongsTo Category, hasMany Merchants
+
+#### 3. Merchant
+**Table**: [merchants](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Catalog/Models/Category.php#27-31)
+**Fields**: `id`, `user_id`, `sub_category_id`, `street_id`, `name`, `commission_rate`
+**Relationships**: belongsTo User, SubCategory, Street; hasMany Products, Jobs
+
+#### 4. Product
+**Table**: `merchants_products_services`
+**Fields**: `id`, `merchant_id`, `type` (enum), `name_en`, `name_ar`, `price`, `stock_qty`
+**Relationships**: belongsTo Merchant
+
+### DTOs to Create
+
+#### Input DTOs (8 files)
+```
+Modules/Catalog/Data/
+├── CreateCategoryData.php
+├── UpdateCategoryData.php
+├── CreateSubCategoryData.php
+├── UpdateSubCategoryData.php
+├── CreateMerchantData.php
+├── UpdateMerchantData.php
+├── CreateProductData.php
+└── UpdateProductData.php
+```
+
+#### Output DTOs (4 files)
+```
+Modules/Catalog/Data/
+├── CategoryResource.php
+├── SubCategoryResource.php
+├── MerchantResource.php
+└── ProductResource.php
+```
+
+### Services to Create/Update
+
+```
+Modules/Catalog/Services/
+├── CategoryService.php (NEW)
+├── SubCategoryService.php (NEW)
+├── MerchantService.php (UPDATE - if exists)
+└── ProductService.php (NEW)
+```
+
+### API Controllers
+
+```
+Modules/Catalog/Http/Controllers/Api/
+├── CategoryController.php
+├── SubCategoryController.php
+├── MerchantController.php
+└── ProductController.php
+```
+
+### API Routes
+
+```php
+// routes/api.php
+Route::prefix('v1')->group(function () {
+    Route::apiResource('categories', CategoryController::class);
+    Route::apiResource('sub-categories', SubCategoryController::class);
+    Route::apiResource('merchants', MerchantController::class);
+    Route::apiResource('products', ProductController::class);
+});
+```
+
+---
+
+## Sales Module Implementation
+
+### Models & Schema
+
+#### 1. Order
+**Table**: `order_head`
+**Fields**: `id`, `user_id`, `merchant_id`, `grand_total`, `status` (enum), `payment_status` (enum), `shipping_address`
+**Relationships**: belongsTo User, Merchant; hasMany OrderItems, Transactions
+
+#### 2. OrderItem
+**Table**: `order_details`
+**Fields**: `id`, `order_id`, `product_id`, `product_name`, `price`, `quantity`, [attributes](file:///c:/Users/bolas/Herd/ElDaleel/.gitattributes) (JSON)
+**Relationships**: belongsTo Order, Product
+
+#### 3. Transaction
+**Table**: (needs schema verification)
+**Relationships**: belongsTo Order
+
+### DTOs to Create
+
+#### Input DTOs (6 files)
+```
+Modules/Sales/Data/
+├── CreateOrderData.php
+├── UpdateOrderData.php
+├── CreateOrderItemData.php
+├── UpdateOrderItemData.php
+├── CreateTransactionData.php
+└── UpdateTransactionData.php
+```
+
+#### Output DTOs (3 files)
+```
+Modules/Sales/Data/
+├── OrderResource.php
+├── OrderItemResource.php
+└── TransactionResource.php
+```
+
+### Services to Create/Update
+
+```
+Modules/Sales/Services/
+├── OrderService.php (NEW)
+├── OrderItemService.php (NEW)
+└── TransactionService.php (NEW)
+```
+
+### API Controllers
+
+```
+Modules/Sales/Http/Controllers/Api/
+├── OrderController.php
+├── OrderItemController.php
+└── TransactionController.php
+```
+
+---
+
+## Recruitment Module Implementation
+
+### Models & Schema
+
+#### 1. Job
+**Table**: `merchant_jobs`
+**Fields**: `id`, `merchant_id`, `title`, `description`, `is_active`
+**Relationships**: belongsTo Merchant; hasMany JobApplications
+
+#### 2. JobApplication
+**Table**: `users_jobs`
+**Fields**: `id`, `job_id`, `user_id`, `status` (enum), `cv_path`
+**Relationships**: belongsTo Job, User
+
+### DTOs to Create
+
+#### Input DTOs (4 files)
+```
+Modules/Recruitment/Data/
+├── CreateJobData.php
+├── UpdateJobData.php
+├── CreateJobApplicationData.php
+└── UpdateJobApplicationData.php
+```
+
+#### Output DTOs (2 files)
+```
+Modules/Recruitment/Data/
+├── JobResource.php
+└── JobApplicationResource.php
+```
+
+### Services to Create/Update
+
+```
+Modules/Recruitment/Services/
+├── JobService.php (NEW)
+└── JobApplicationService.php (NEW)
+```
+
+### API Controllers
+
+```
+Modules/Recruitment/Http/Controllers/Api/
+├── JobController.php
+└── JobApplicationController.php
+```
+
+---
+
+## Special Considerations
+
+### 1. Enum Handling
+**Fields with Enums**:
+- `merchants_products_services.type`
+- `order_head.status`
+- `order_head.payment_status`
+- `users_jobs.status`
+
+**Approach**: Use PHP 8.1+ enums or validation rules in DTOs
+
+### 2. JSON Fields
+**Fields**:
+- `order_details.attributes` (JSON with validation constraint)
+
+**Approach**: Cast to array in DTO, validate structure
+
+### 3. File Uploads
+**Fields**:
+- `users_jobs.cv_path`
+
+**Approach**: Handle file upload separately, store path in DTO
+
+### 4. Slug Generation
+**Fields**:
+- `merchants_categories.slug`
+- `merchants_sub_categories.slug`
+
+**Approach**: Auto-generate in Service layer from name fields
+
+### 5. Cross-Module Dependencies
+- Merchant → Street (Geography)
+- Merchant → User (Core)
+- Order → Merchant (Catalog)
+- Job → Merchant (Catalog)
+
+**Approach**: Validate foreign keys in DTO rules
+
+---
+
+## Verification Plan
+
+### Per Module
+
+1. **Create all DTOs** with proper validation
+2. **Update/Create Services** with DTO signatures
+3. **Create API Controllers** returning Resources
+4. **Add API Routes** and verify with `route:list`
+5. **Update Livewire components** (if they exist)
+6. **Test API endpoints** with sample requests
+
+### Final Verification
+
+1. Run `php artisan about` to verify no errors
+2. Test cross-module relationships (e.g., create Merchant with Street)
+3. Verify JSON responses match Resource structure
+4. Check validation errors return properly
+
+---
+
+## Estimated Effort
+
+- **Catalog Module**: ~2 hours (12 DTOs, 4 Services, 4 Controllers)
+- **Recruitment Module**: ~1 hour (6 DTOs, 2 Services, 2 Controllers)
+- **Sales Module**: ~1.5 hours (9 DTOs, 3 Services, 3 Controllers, complex logic)
+
+**Total**: ~4.5 hours
+
+---
+
+## Next Steps
+
+1. Start with **Catalog Module** (Category → SubCategory → Merchant → Product)
+2. Create all DTOs first
+3. Update/Create Services
+4. Build API Controllers
+5. Add routes and verify
+6. Move to Recruitment, then Sales

@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "This task tracks the progress of fixing PHP 8.5 deprecation warnings in the codebase.\nSpecifically addressing `PDO::MYSQL_ATTR_SSL_CA` usages.",
+  "updatedAt": "2026-02-10T00:26:48.908860Z"
+}

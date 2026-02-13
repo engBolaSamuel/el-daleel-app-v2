@@ -1,0 +1,18 @@
+
+- [x] Implement Catalog Module
+    - [x] Implement Categories, SubCategories, Merchants
+    - [x] Verify Catalog Implementation
+- [x] Finalize Module Configuration
+    - [x] Create [module.json](file:///c:/xampp/htdocs/ElDaleel/Modules/Auth/module.json) for Catalog & Geography
+- [x] GitHub Integration
+    - [x] Check for existing repository
+    - [x] Create New Repository (`el-daleel-app-v2`)
+    - [x] Link to Remote
+    - [x] Push Changes
+- [/] Implement Sales Module
+    - [x] Analyze Requirements & Scaffold Module
+    - [/] Create Migrations & Models (Orders, OrderItems, Transactions)
+    - [ ] Create Factories & Seeders
+    - [ ] Create Livewire Components (Order Management)
+    - [ ] Implement Routes
+    - [ ] Verify Implementation

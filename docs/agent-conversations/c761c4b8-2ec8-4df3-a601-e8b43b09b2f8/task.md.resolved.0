@@ -1,0 +1,6 @@
+# Seeder Setup Tasks
+
+- [ ] Verify existing seeders and models within `app/Models`
+- [/] Ensure seeders represent a basic setup (checked `GeographySeeder`)
+- [ ] Update `DatabaseSeeder` to call `GeographySeeder`
+- [ ] Verify execution of seeders

@@ -1,0 +1,58 @@
+# Project Health Re-Check
+- [x] Re-verify `laravel-boost` Integration <!-- id: 19 -->
+    - [x] Get application info <!-- id: 20 -->
+    - [x] Check recent logs <!-- id: 21 -->
+- [x] Re-verify `context7` Connectivity <!-- id: 22 -->
+    - [x] Resolve library ID (test network fix) <!-- id: 23 -->
+- [x] Deep Dive: Seeder Issue <!-- id: 24 -->
+    - [x] Analyze [UserFactory](file:///c:/xampp/htdocs/El_Daleel/database/factories/UserFactory.php#12-51) location and namespace (Looks correct) <!-- id: 25 -->
+    - [x] Verify factory instantiation via Tinker (Works) <!-- id: 29 -->
+    - [x] Run `db:seed` to reproduce error (Failed: Connection Refused) <!-- id: 30 -->
+    - [x] Inspect MySQL status (Not Running) <!-- id: 31 -->
+- [x] Final Verification (Post-MySQL Start) <!-- id: 32 -->
+    - [x] Retry `db:seed` (Confirmed working: Integrity violation proves successful execution) <!-- id: 33 -->
+    - [x] Final Health Summary <!-- id: 34 -->
+- [x] Debug GitHub MCP Installation (Global Fix Found) <!-- id: 35 -->
+    - [x] Inspect [.antigravity/mcp.json](file:///c:/xampp/htdocs/El_Daleel/.antigravity/mcp.json) <!-- id: 36 -->
+    - [x] Add `github` MCP via `npx` (No Docker) <!-- id: 38 -->
+    - [x] Check for conflicting configs in `.cursor/` directory <!-- id: 39 -->
+    - [x] Inspect [.cursor/mcp.json](file:///c:/xampp/htdocs/El_Daleel/.cursor/mcp.json) content <!-- id: 41 -->
+    - [x] Consolidate configurations (Sync .cursor with .antigravity) <!-- id: 43 -->
+    - [x] Verify file persistence (Confirmed) <!-- id: 44 -->
+    - [x] Guide user to check Global UI Config (Verified via mcp_config.json) <!-- id: 45 -->
+- [x] Reinstall GitHub MCP (Antigravity Only) <!-- id: 46 -->
+    - [x] Check config files for presence (Files Confirmed) <!-- id: 47 -->
+    - [x] Restore/Ensure `npx` configuration (Already correct) <!-- id: 48 -->
+    - [x] Verify [.antigravity/mcp.json](file:///c:/xampp/htdocs/El_Daleel/.antigravity/mcp.json) specifically (Confirmed) <!-- id: 49 -->
+- [x] Investigate "No GitHub MCP" Report <!-- id: 50 -->
+    - [x] Re-read [.antigravity/mcp.json](file:///c:/xampp/htdocs/El_Daleel/.antigravity/mcp.json) (Entry is PRESENT) <!-- id: 51 -->
+    - [x] Switch to Manual UI Instruction (User says no UI) <!-- id: 53 -->
+    - [x] Apply `NODE_OPTIONS` fix to GitHub MCP <!-- id: 54 -->
+- [x] Debug "Silent Failure" of GitHub MCP <!-- id: 55 -->
+    - [x] Run `npx` command manually (Confirmed WORKING) <!-- id: 56 -->
+    - [x] Rename server key to force re-detection (`github` -> `github-server`) <!-- id: 57 -->
+- [x] Debug Persistence Issue (Local Install) <!-- id: 58 -->
+    - [x] Inspect config file for JSON syntax errors (Valid) <!-- id: 59 -->
+    - [x] Install `@modelcontextprotocol/server-github` via npm <!-- id: 60 -->
+    - [x] Update [mcp.json](file:///c:/xampp/htdocs/El_Daleel/.cursor/mcp.json) to use local path (avoid npx noise) <!-- id: 61 -->
+    - [x] Verify direct `node` command execution (Confirmed SUCCESS) <!-- id: 62 -->
+    - [x] Sync changes to [.cursor/mcp.json](file:///c:/xampp/htdocs/El_Daleel/.cursor/mcp.json) (Completed) <!-- id: 63 -->
+- [x] Override UI Docker Default <!-- id: 64 -->
+    - [x] Update configs with NEW token (Done) <!-- id: 65 -->
+    - [x] Add both `github` and `github-server` keys to hijack config (Done) <!-- id: 66 -->
+- [x] Final Config Polish <!-- id: 68 -->
+    - [x] Locate `node.exe` absolute path (Found: [C:\Program Files\nodejs\node.exe](file:///Program%20Files/nodejs/node.exe)) <!-- id: 69 -->
+    - [x] Remove colliding `github` keys (Removed) <!-- id: 70 -->
+    - [x] Add robust `github-integration` key with absolute paths (Added) <!-- id: 71 -->
+- [x] Fix Global Config (Root Cause) <!-- id: 72 -->
+    - [x] Update [c:\Users\bolas\.gemini\antigravity\mcp_config.json](file:///c:/Users/bolas/.gemini/antigravity/mcp_config.json) (Found via User Input) <!-- id: 73 -->
+    - [x] Force overwrite of global config (Resolved Docker requirement permanently) <!-- id: 76 -->
+    - [x] Verify content (Success) <!-- id: 77 -->
+- [x] User Education: GitHub MCP <!-- id: 78 -->
+    - [x] Create [github_mcp_usage.md](file:///C:/Users/bolas/.gemini/antigravity/brain/a81b48e3-ba2b-4a21-9c01-e55028dd248f/github_mcp_usage.md) guide <!-- id: 79 -->
+    - [x] Explain capabilities (Search, Issues, PRs) <!-- id: 80 -->
+- [ ] Verify functionality <!-- id: 81 -->
+    - [x] List open issues (Found none) <!-- id: 82 -->
+    - [x] List open PRs (Found none) <!-- id: 83 -->
+    - [ ] Create test issue <!-- id: 84 -->
+    - [ ] Close test issue (Cleanup) <!-- id: 85 -->

@@ -1,0 +1,54 @@
+# DTO Implementation Task List
+
+## Geography Module ✅
+- [x] Create Input DTOs (8 files)
+- [x] Create Output DTOs (4 files)
+- [x] Update Services (4 files)
+- [x] Update Livewire components (ProvinceIndex)
+- [x] Create API controllers (ProvinceController)
+- [x] Add API routes
+- [x] Enable API routing in bootstrap
+
+## Catalog Module
+- [ ] Create Input DTOs (8 files)
+  - [ ] CreateCategoryData
+  - [ ] UpdateCategoryData
+  - [ ] CreateSubCategoryData
+  - [ ] UpdateSubCategoryData
+  - [ ] CreateMerchantData
+  - [ ] UpdateMerchantData
+  - [ ] CreateProductData
+  - [ ] UpdateProductData
+- [ ] Create Output DTOs (4 files)
+  - [ ] CategoryResource
+  - [ ] SubCategoryResource
+  - [ ] MerchantResource
+  - [ ] ProductResource
+- [ ] Create/Update Services (4 files)
+  - [ ] CategoryService
+  - [ ] SubCategoryService
+  - [ ] MerchantService
+  - [ ] ProductService
+- [ ] Create API Controllers (4 files)
+- [ ] Add API routes
+- [ ] Update Livewire components (if exist)
+
+## Sales Module
+- [ ] Create Input DTOs (6 files)
+- [ ] Create Output DTOs (3 files)
+- [ ] Create Services (3 files)
+- [ ] Create API Controllers (3 files)
+- [ ] Add API routes
+- [ ] Update Livewire components (if exist)
+
+## Recruitment Module
+- [ ] Create Input DTOs (4 files)
+- [ ] Create Output DTOs (2 files)
+- [ ] Create Services (2 files)
+- [ ] Create API Controllers (2 files)
+- [ ] Add API routes
+- [ ] Update Livewire components (if exist)
+
+## Documentation
+- [x] Update project-structure.md
+- [ ] Create final walkthrough

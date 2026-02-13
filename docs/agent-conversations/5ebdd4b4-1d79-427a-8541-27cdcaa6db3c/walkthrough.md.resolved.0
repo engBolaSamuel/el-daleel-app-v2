@@ -1,0 +1,47 @@
+# Verification of PHP 8.5 Upgrade
+
+This document confirms the successful upgrade of the project to PHP 8.5.
+
+## Changes Made
+
+- Updated [composer.json](file:///c:/Users/bolas/Herd/ElDaleel/composer.json) to require `php: ^8.5`.
+- Ran `composer update` using the PHP 8.5 executable (`php85`).
+
+## Verification Results
+
+### PHP Version
+
+Verified that PHP 8.5 is available and being used:
+
+```bash
+php85 -v
+# PHP 8.5.1 (cli) (built: Dec 17 2025 10:32:00) (ZTS Visual C++ 2019 x64)
+```
+
+### Dependency Check
+
+Verified that all dependencies are compatible with PHP 8.5:
+
+```bash
+php85 composer check-platform-reqs
+# Checking platform requirements for packages in the vendor dir
+# ext-openssl          8.5.1    success
+# php                  8.5.1    success
+```
+
+### Automated Tests
+
+Ran the project's test suite to ensure stability:
+
+```bash
+php85 artisan test
+```
+
+**Result:**
+- `Tests\Unit\ExampleTest`: **PASS**
+- `Tests\Feature\ExampleTest`: **PASS**
+
+## Next Steps
+
+- Ensure your local development environment (e.g., IDE, web server) is configured to use PHP 8.5.
+- If you encounter issues with `composer` in the future, ensure you are running it with the correct PHP version (e.g., `php85 composer ...`) or update your system's default PHP version.

@@ -1,0 +1,32 @@
+# GitHub MCP Installation Guide (Manual Fix)
+
+## The Problem
+The "Install" button in the MCP Store assumes you have **Docker** installed. Since you do not, attempting to install it through the UI will **always fail** with:
+`Error: exec: "docker": executable file not found in %PATH%.`
+
+## The Solution
+We have manually installed the GitHub MCP server into your project using `npm` and configured it to run with `node` (Node.js) directly. This bypasses the need for Docker entirely.
+
+## Verification Steps
+Do NOT use the "Install" button. Instead, follow these steps to verify it is working:
+
+1.  **Restart MCP Servers**:
+    *   Press `Ctrl+Shift+P`
+    *   Type `Reload Window` and press Enter.
+    *   *Alternatively*, restart the application entirely.
+
+2.  **Check MCP List**:
+    *   Open the "Manage MCP Servers" panel.
+    *   You should see **`github`** (or `github-server`) in the list of "Running" or "Installed" servers.
+    *   It should have a green dot or status indicating it is online.
+
+3.  **Test It**:
+    *   Open `Composer` (or your AI chat).
+    *   Ask: "Can you list my GitHub repositories?"
+    *   It should prompt you to confirm the tool call and then list your repos.
+
+## Troubleshooting
+If you still do not see it:
+*   Ensure [.cursor/mcp.json](file:///c:/xampp/htdocs/El_Daleel/.cursor/mcp.json) and [.antigravity/mcp.json](file:///c:/xampp/htdocs/El_Daleel/.antigravity/mcp.json) both exist (I have verified this).
+*   Ensure `node` is working in your terminal (I have verified this).
+*   **Ignore the Store/Marketplace**. It does not know about our manual fix.

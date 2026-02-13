@@ -1,0 +1,45 @@
+# Catalog & Sales Module Implementation Walkthrough
+
+## Overview
+This walkthrough details the implementation of the **Catalog Module** and **Sales Module**.
+
+## Catalog Module
+### 1. Database Schema
+- **Migrations**: Created tables for `merchants_categories`, `merchants_sub_categories`, [merchants](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/SubCategory.php#27-31), and `merchants_products_services`.
+- **Models**: [Category](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Category.php#9-27), [SubCategory](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/SubCategory.php#9-32), [Merchant](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Merchant.php#11-44), [Product](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Product.php#9-27).
+- **Factories**: Created for all models.
+
+### 2. Frontend
+- **Livewire**: [CategoryIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/CategoryIndex.php#11-114), [SubCategoryIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/SubCategoryIndex.php#12-126), [MerchantIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/MerchantIndex.php#13-141).
+- **Routes**: `/admin/catalog/*`
+
+## Sales Module
+### 1. Database Schema
+- **Migrations**: 
+    - Updated `order_head` with `payment_status` and `shipping_address`.
+    - Created [transactions](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/Order.php#39-43) table.
+- **Models**: [Order](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/Order.php#11-44), [OrderItem](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/OrderItem.php#10-37), [Transaction](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/Transaction.php#9-31).
+- **Factories**: Created for all models.
+
+### 2. Seeding
+- Created [SalesSeeder](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Database/Seeders/SalesSeeder.php#10-28).
+- **Verification Data**:
+    - Orders: 20
+    - Transactions: 20
+    - OrderItems: ~67
+
+### 3. Frontend (Livewire + Blade)
+- **Order Management**:
+    - [OrderIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Sales/OrderIndex.php#10-43): List all orders with status/search filters.
+    - [OrderShow](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Sales/OrderShow.php#9-32): Detailed view of items, customer info, and transaction history.
+- **Routes**:
+    - `/admin/sales/orders`
+    - `/admin/sales/orders/{id}`
+
+### 4. Localization
+- English ([lang/en/sales.php](file:///c:/xampp/htdocs/ElDaleel/lang/en/sales.php)) and Arabic ([lang/ar/sales.php](file:///c:/xampp/htdocs/ElDaleel/lang/ar/sales.php)) translations implemented.
+
+## Verification
+- Ran `php artisan db:seed --class=Modules\Sales\Database\Seeders\SalesSeeder` successfully.
+- Verified database counts via Tinker.
+- Verified routes via `php artisan route:list`.

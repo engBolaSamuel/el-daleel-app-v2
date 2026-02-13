@@ -1,0 +1,35 @@
+# El Dalil System Implementation Plan
+
+## Goal Description
+Install Laravel and implement the "El Dalil" system architecture, including the 5 core modules and their database schema.
+
+## Proposed Changes
+### Project Root
+#### [DELETE] [index.php](file:///c:/xampp/htdocs/test/index.php)
+#### [DELETE] [db_check.php](file:///c:/xampp/htdocs/test/db_check.php)
+#### [NEW] Laravel Framework Files
+- Run `composer create-project laravel/laravel .`
+
+#### [MODIFY] [.env](file:///c:/xampp/htdocs/test/.env)
+- Configure `DB_CONNECTION=mysql`, `DB_DATABASE=test` (or `el_dalil`), `DB_USERNAME=root`.
+
+### Architecture Structure
+#### [NEW] [Module Directories](file:///c:/xampp/htdocs/test/app/Modules)
+- Create `app/Modules/{Geography,Auth,Merchants,Sales,Recruitment}`.
+- Each module will have `Models`, `Services`, `Repositories`, `DTOs`.
+
+### Database Migrations
+#### [NEW] Migration Files
+- **Geography:** `provinces`, `areas`, `centers`, `streets`
+- **Auth:** `users`, `admins`, `roles`, `model_has_roles`
+- **Merchants:** `merchants_categories`, `merchants_sub_categories`, `merchants`, `products_services`, `product_has_tags`
+- **Sales:** `shopping_cart`, `wish_list`, `orders`, `order_items`
+- **Recruitment:** `merchant_jobs`, `job_applications`
+
+## Verification Plan
+### Automated Verification
+- Run `php artisan migrate` to create all tables.
+- Run `php artisan db:seed` (if we create basic seeds).
+
+### Manual Verification
+- Verify table structure in phpMyAdmin (`http://localhost/phpmyadmin`).

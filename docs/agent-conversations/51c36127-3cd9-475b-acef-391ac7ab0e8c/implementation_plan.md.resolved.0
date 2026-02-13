@@ -1,0 +1,73 @@
+# Implementation Plan - El Dalil Backend
+
+## Goal Description
+Build a robust, scalable Backend API for "El Dalil" (Multi-Vendor E-commerce & Recruitment) using Laravel 12.x (or latest stable) and PHP 8.2+. The system follows a **DDD Lite / Modular Service-Repository Pattern** to separate concerns and ensure maintainability.
+
+## User Review Required
+> [!IMPORTANT]
+> **PHP Version Notice**: The environment is running PHP 8.2.12. The request asked for PHP 8.4+. I will proceed using PHP 8.2 features (Readonly classes, Enums) which satisfy the Code Quality requirements, but PHP 8.4 specific features (like property hooks) will be avoided until the environment is upgraded.
+
+## Architecture: Modular DDD
+We will strictly avoid the default Laravel structure for business logic.
+
+**Folder Structure:**
+```
+app/
+  Modules/
+    {Domain}/ (e.g., Auth, Geography, Merchant)
+      DTOs/
+      Enums/
+      Models/
+      Services/
+      Repositories/
+      Http/
+        Controllers/
+        Requests/
+        Resources/
+      Routes/
+        api.php
+```
+
+## Proposed Changes
+
+### Core Infrastructure
+#### [NEW] `app/Traits/ApiResponseTrait.php`
+- Standardizes all API responses: `success($data, $message)`, `error($message, $code)`.
+
+#### [MODIFY] `bootstrap/app.php`
+- Force JSON responses for all Exceptions when requesting API routes.
+- Disable HTML rendering for errors on API endpoints.
+
+### key Modules & Components
+
+#### 1. Geography Module
+- **Models**: `Province`, `Area`, `Center`
+- **Features**: Location data management.
+
+#### 2. Auth Module
+- **Models**: `User`, `Admin`
+- **Features**: Sanctum Authentication, RBAC.
+
+#### 3. Merchants Module
+- **Models**: `Merchant`, `MerchantCategory`, `ProductService`
+- **Features**: Profile management, Geospatial queries (`latitude`, `longitude`).
+
+#### 4. Sales Module
+- **Models**: `OrderHead`, `OrderDetails`
+- **Features**: High-transactional order processing, preventing N+1 queries.
+
+#### 5. Recruitment Module
+- **Models**: `MerchantJob`
+- **Features**: Job posting management.
+
+## Verification Plan
+
+### Automated Tests
+- Since this is an initial architecture setup, verification will focus on:
+    1. **Install Success**: Laravel welcome screen/JSON response.
+    2. **Structure Check**: Existence of `app/Modules`.
+    3. **Migration Run**: Successful creation of all tables.
+    4. **API Response Test**: Hit a test endpoint to verify JSON format on success and error.
+
+### Manual Verification
+- Review generated migrations against the provided SQL schema.

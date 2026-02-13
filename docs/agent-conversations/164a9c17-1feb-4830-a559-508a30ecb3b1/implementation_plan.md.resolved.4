@@ -1,0 +1,43 @@
+# Public Frontend Implementation Plan
+
+## Goal Description
+Implement the public-facing side of El Daleel application. This includes the Homepage, Search Results, Merchant Details, and Job Listings.
+
+## Proposed Changes
+
+### Routes (routes/web.php)
+- `/`: Homepage
+- `/search`: Search Results
+- `/merchant/{slug}`: Merchant Detail
+- `/jobs`: Job Listings
+- `/jobs/{id}`: Job Detail
+
+### Frontend (Livewire + Blade)
+- **Layout**: `layouts/app.blade.php` (already exists, maybe needs updates for public nav).
+- **Home**: `App\Livewire\Public\Home.php`
+    - Hero section with Search bar.
+    - Featured Categories slider.
+    - Latest Merchants grid.
+- **Search**: `App\Livewire\Public\Search.php`
+    - Filters: Category, Location (Province/Area/Center).
+    - Results grid.
+- **MerchantDetail**: `App\Livewire\Public\MerchantDetail.php`
+    - Merchant Info (Logo, Cover, Contact).
+    - Products/Services Tab.
+    - Jobs Tab.
+- **JobIndex**: `App\Livewire\Public\JobIndex.php`
+    - List of active jobs.
+
+### Styling
+- Use Tailwind CSS with arbitrary values where needed for custom spacing/colors.
+- Hero icons for icons.
+
+## Verification Plan
+### Automated Tests
+- Visit `/` and check for Hero text.
+- Visit `/search` and check for filters.
+
+### Manual Verification
+- Navigate to Home.
+- Perform a search.
+- Click on a Merchant to view details.

@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "Tasks for analyzing the project architecture to determine if it uses a Modular Service-Repository pattern.",
+  "updatedAt": "2026-02-08T20:53:37.280667Z"
+}

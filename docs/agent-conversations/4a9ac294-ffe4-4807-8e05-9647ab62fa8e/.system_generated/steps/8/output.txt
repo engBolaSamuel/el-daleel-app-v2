@@ -1,0 +1,37 @@
+GET|HEAD   / ....................................................................... home › App\Livewire\Public\Home
+  POST       _boost/browser-logs .................................................................. boost.browser-logs
+  GET|HEAD   admin .......................................................... admin.dashboard › App\Livewire\Dashboard
+  GET|HEAD   admin/catalog/categories .................. admin.catalog.categories › App\Livewire\Catalog\CategoryIndex
+  GET|HEAD   admin/catalog/merchants .................... admin.catalog.merchants › App\Livewire\Catalog\MerchantIndex
+  GET|HEAD   admin/catalog/sub-categories ....... admin.catalog.sub-categories › App\Livewire\Catalog\SubCategoryIndex
+  GET|HEAD   admin/geography/areas .......................... admin.geography.areas › App\Livewire\Geography\AreaIndex
+  GET|HEAD   admin/geography/centers .................... admin.geography.centers › App\Livewire\Geography\CenterIndex
+  GET|HEAD   admin/geography/provinces .............. admin.geography.provinces › App\Livewire\Geography\ProvinceIndex
+  GET|HEAD   admin/geography/streets .................... admin.geography.streets › App\Livewire\Geography\StreetIndex
+  GET|HEAD   admin/recruitment/jobs ................. admin.recruitment.jobs.index › App\Livewire\Recruitment\JobIndex
+  GET|HEAD   admin/recruitment/jobs/{id} .............. admin.recruitment.jobs.show › App\Livewire\Recruitment\JobShow
+  GET|HEAD   admin/sales/orders ............................. admin.sales.orders.index › App\Livewire\Sales\OrderIndex
+  GET|HEAD   admin/sales/orders/{id} .......................... admin.sales.orders.show › App\Livewire\Sales\OrderShow
+  GET|HEAD   jobs ......................................................... public.jobs › App\Livewire\Public\JobIndex
+  GET|HEAD   lang/{locale} ............................................................................... lang.switch
+  GET|HEAD   language/{locale} ....................................................................... language.switch
+  GET|HEAD   livewire-424a8873/css/{component}.css ................................................................... 
+  GET|HEAD   livewire-424a8873/css/{component}.global.css ............................................................ 
+  GET|HEAD   livewire-424a8873/js/{component}.js ..................................................................... 
+  GET|HEAD   livewire-424a8873/livewire.csp.min.js.map .................. Livewire\Mechanisms › FrontendAssets@cspMaps
+  GET|HEAD   livewire-424a8873/livewire.js ............... Livewire\Mechanisms › FrontendAssets@returnJavaScriptAsFile
+  GET|HEAD   livewire-424a8873/livewire.min.js.map ......................... Livewire\Mechanisms › FrontendAssets@maps
+  GET|HEAD   livewire-424a8873/preview-file/{filename} livewire.preview-file › Livewire\Features › FilePreviewControl…
+  POST       livewire-424a8873/update .... default-livewire.update › Livewire\Mechanisms › HandleRequests@handleUpdate
+  POST       livewire-424a8873/upload-file .... livewire.upload-file › Livewire\Features › FileUploadController@handle
+  GET|HEAD   login ................................................................... login › App\Livewire\Auth\Login
+  POST       logout ........................................................................................... logout
+  GET|HEAD   merchant/{id} ................................. public.merchant.show › App\Livewire\Public\MerchantDetail
+  GET|HEAD   register .......................................................... register › App\Livewire\Auth\Register
+  GET|HEAD   sanctum/csrf-cookie ................... sanctum.csrf-cookie › Laravel\Sanctum › CsrfCookieController@show
+  GET|HEAD   search ....................................................... public.search › App\Livewire\Public\Search
+  GET|HEAD   storage/{path} ............................................................................ storage.local
+  GET|HEAD   up ...................................................................................................... 
+  GET|HEAD   user/dashboard ............................................. user.dashboard › App\Livewire\User\Dashboard
+
+                                                                                                   Showing [35] routes

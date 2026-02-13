@@ -1,0 +1,16 @@
+# View Debugging Task List
+
+- [x] Analyze application logs for view-rendering errors <!-- id: 0 -->
+- [x] Verify Herd Environment <!-- id: 12 -->
+- [/] Fix configuration and dependencies <!-- id: 7 -->
+    - [x] Update `APP_URL` in [.env](file:///c:/Users/bolas/Herd/ElDaleel/.env) to `http://ElDaleel.test` <!-- id: 13 -->
+    - [x] Register `layouts` namespace in [AppServiceProvider](file:///c:/Users/bolas/Herd/ElDaleel/app/Providers/AppServiceProvider.php#7-25) <!-- id: 9 -->
+    - [x] Run `npm install && npm run build` (Vite manifest) <!-- id: 8 -->
+    - [ ] Run migrations <!-- id: 11 -->
+        - *Blocked: MySQL service NOT running (tried mysqld/mariadbd on 3306/3307)*
+- [ ] Map out all major view directories and corresponding routes <!-- id: 1 -->
+- [ ] Verify `layouts` (main, guest, app) <!-- id: 2 -->
+- [ ] Verify `auth` views (login, register, pass reset) <!-- id: 3 -->
+- [ ] Verify `dashboard` / main application views <!-- id: 4 -->
+- [ ] Verify specific module views (found from list_dir) <!-- id: 5 -->
+- [ ] Fix identified issues <!-- id: 6 -->

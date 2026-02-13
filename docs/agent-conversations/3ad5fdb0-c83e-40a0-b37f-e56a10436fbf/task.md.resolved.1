@@ -1,0 +1,15 @@
+# View Debugging Task List
+
+- [x] Analyze application logs for view-rendering errors <!-- id: 0 -->
+    - *Found: Vite manifest missing, 'layouts' namespace undefined, User::assignRole missing (seems fixed in code?), 'provinces' table missing.*
+- [ ] Fix configuration and dependencies <!-- id: 7 -->
+    - [ ] Run `npm install && npm run build` (Vite manifest) <!-- id: 8 -->
+    - [ ] investigate `layouts::` usage vs namespace registration <!-- id: 9 -->
+    - [ ] Verify [User](file:///c:/Users/bolas/Herd/ElDaleel/app/Models/User.php#11-50) model traits are actually loaded (seems present in file) <!-- id: 10 -->
+    - [ ] Run migrations <!-- id: 11 -->
+- [ ] Map out all major view directories and corresponding routes <!-- id: 1 -->
+- [ ] Verify `layouts` (main, guest, app) <!-- id: 2 -->
+- [ ] Verify `auth` views (login, register, pass reset) <!-- id: 3 -->
+- [ ] Verify `dashboard` / main application views <!-- id: 4 -->
+- [ ] Verify specific module views (found from list_dir) <!-- id: 5 -->
+- [ ] Fix identified issues <!-- id: 6 -->

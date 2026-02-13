@@ -1,0 +1,291 @@
+{
+    "engine": "mysql",
+    "tables": {
+        "failed_jobs": {
+            "columns": {
+                "id": {
+                    "type": "bigint"
+                },
+                "uuid": {
+                    "type": "varchar"
+                },
+                "connection": {
+                    "type": "text"
+                },
+                "queue": {
+                    "type": "text"
+                },
+                "payload": {
+                    "type": "longtext"
+                },
+                "exception": {
+                    "type": "longtext"
+                },
+                "failed_at": {
+                    "type": "timestamp"
+                }
+            },
+            "indexes": {
+                "failed_jobs_uuid_unique": {
+                    "columns": [
+                        "uuid"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": false
+                },
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                }
+            },
+            "foreign_keys": [],
+            "triggers": [],
+            "check_constraints": []
+        },
+        "jobs": {
+            "columns": {
+                "id": {
+                    "type": "bigint"
+                },
+                "queue": {
+                    "type": "varchar"
+                },
+                "payload": {
+                    "type": "longtext"
+                },
+                "attempts": {
+                    "type": "tinyint"
+                },
+                "reserved_at": {
+                    "type": "int"
+                },
+                "available_at": {
+                    "type": "int"
+                },
+                "created_at": {
+                    "type": "int"
+                }
+            },
+            "indexes": {
+                "jobs_queue_index": {
+                    "columns": [
+                        "queue"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                },
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                }
+            },
+            "foreign_keys": [],
+            "triggers": [],
+            "check_constraints": []
+        },
+        "job_batches": {
+            "columns": {
+                "id": {
+                    "type": "varchar"
+                },
+                "name": {
+                    "type": "varchar"
+                },
+                "total_jobs": {
+                    "type": "int"
+                },
+                "pending_jobs": {
+                    "type": "int"
+                },
+                "failed_jobs": {
+                    "type": "int"
+                },
+                "failed_job_ids": {
+                    "type": "longtext"
+                },
+                "options": {
+                    "type": "mediumtext"
+                },
+                "cancelled_at": {
+                    "type": "int"
+                },
+                "created_at": {
+                    "type": "int"
+                },
+                "finished_at": {
+                    "type": "int"
+                }
+            },
+            "indexes": {
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                }
+            },
+            "foreign_keys": [],
+            "triggers": [],
+            "check_constraints": []
+        },
+        "merchant_jobs": {
+            "columns": {
+                "id": {
+                    "type": "bigint"
+                },
+                "merchant_id": {
+                    "type": "bigint"
+                },
+                "title": {
+                    "type": "varchar"
+                },
+                "description": {
+                    "type": "text"
+                },
+                "is_active": {
+                    "type": "tinyint"
+                },
+                "created_at": {
+                    "type": "timestamp"
+                },
+                "updated_at": {
+                    "type": "timestamp"
+                },
+                "deleted_at": {
+                    "type": "timestamp"
+                }
+            },
+            "indexes": {
+                "merchant_jobs_merchant_id_foreign": {
+                    "columns": [
+                        "merchant_id"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                },
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                }
+            },
+            "foreign_keys": [
+                {
+                    "name": "merchant_jobs_merchant_id_foreign",
+                    "columns": [
+                        "merchant_id"
+                    ],
+                    "foreign_schema": "el_daleel",
+                    "foreign_table": "merchants",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "restrict",
+                    "on_delete": "cascade"
+                }
+            ],
+            "triggers": [],
+            "check_constraints": []
+        },
+        "users_jobs": {
+            "columns": {
+                "id": {
+                    "type": "bigint"
+                },
+                "job_id": {
+                    "type": "bigint"
+                },
+                "user_id": {
+                    "type": "bigint"
+                },
+                "status": {
+                    "type": "enum"
+                },
+                "cv_path": {
+                    "type": "varchar"
+                },
+                "created_at": {
+                    "type": "timestamp"
+                },
+                "updated_at": {
+                    "type": "timestamp"
+                },
+                "deleted_at": {
+                    "type": "timestamp"
+                }
+            },
+            "indexes": {
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                },
+                "users_jobs_job_id_foreign": {
+                    "columns": [
+                        "job_id"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                },
+                "users_jobs_user_id_foreign": {
+                    "columns": [
+                        "user_id"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                }
+            },
+            "foreign_keys": [
+                {
+                    "name": "users_jobs_job_id_foreign",
+                    "columns": [
+                        "job_id"
+                    ],
+                    "foreign_schema": "el_daleel",
+                    "foreign_table": "merchant_jobs",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "restrict",
+                    "on_delete": "cascade"
+                },
+                {
+                    "name": "users_jobs_user_id_foreign",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "foreign_schema": "el_daleel",
+                    "foreign_table": "users",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "restrict",
+                    "on_delete": "cascade"
+                }
+            ],
+            "triggers": [],
+            "check_constraints": []
+        }
+    }
+}

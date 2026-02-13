@@ -1,0 +1,70 @@
+# El Dalil System - Implementation Walkthrough
+
+## Overview
+I have initialized the Laravel 12.x project and implemented the Modular Service-Repository Architecture. The database schema has been converted into Laravel Migrations across 5 modules.
+
+## Architecture Structure
+The project follows a modular structure in `Modules/` and a core structure in `app/Core/`.
+
+### 1. Modules
+- **Geography**: Provinces, Areas, Centers, Streets.
+- **Auth**: Extensions to Users, Admins table.
+- **Catalog**: Merchants, Products/Services, Categories.
+- **Sales**: Orders, Cart, Wishlist.
+- **Recruitment**: Jobs, Applications.
+
+### 2. Core Service-Repository Pattern
+Located in `app/Core/`:
+- `Repositories/BaseRepositoryInterface.php`: Contract for all repositories.
+- `Repositories/BaseRepository.php`: Abstract implementation using Eloquent.
+- `Services/BaseService.php`: Base class for services.
+
+## Comparison: Service vs Repository
+- **Repository**: Handles *Database Logic* (find, create, update, delete).
+- **Service**: Handles *Business Logic* (calculations, flow validation, transaction management).
+
+## Key Components
+
+### Custom Artisan Command
+I created a command to automatically generate the pattern classes:
+```bash
+php artisan make:service-repository {ModelName} --module={ModuleName}
+```
+**Example Usage:**
+```bash
+php artisan make:service-repository Province --module=Geography
+```
+
+### Migrations
+All SQL tables provided have been converted to migrations in `Modules/{Module}/Database/Migrations`.
+I have added:
+- `softDeletes()` to all tables for data safety.
+- `name_en` and `name_ar` to `merchants_products_services` (as they were missing in SQL).
+- `shopping_cart` and `wish_list` tables.
+
+## Next Steps for You
+
+1.  **Finish Dependency Installation**:
+    The composer installation was ongoing. If it finished, great. If not, please run:
+    ```bash
+    composer require nwidart/laravel-modules spatie/laravel-permission filament/filament spatie/laravel-data spatie/laravel-medialibrary laravel/sanctum maatwebsite/excel
+    ```
+    And say `y` to any plugin prompts.
+
+2.  **Run Migrations**:
+    ```bash
+    php artisan migrate
+    ```
+
+3.  **Generate Classes**:
+    Use the command I created to generate sets for other models:
+    ```bash
+    php artisan make:service-repository Area --module=Geography
+    php artisan make:service-repository Merchant --module=Catalog
+    ```
+
+4.  **Admin Panel**:
+    Install Filament:
+    ```bash
+    php artisan filament:install --panels
+    ```

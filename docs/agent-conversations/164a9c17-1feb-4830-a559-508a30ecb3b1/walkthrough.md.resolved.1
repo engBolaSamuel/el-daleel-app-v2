@@ -1,0 +1,50 @@
+# Catalog Module Implementation Walkthrough
+
+## Overview
+This walkthrough details the implementation of the **Catalog Module**, including Categories, SubCategories, Merchants, and Products.
+
+## Components Implemented
+
+### 1. Database Schema
+- **Migrations**: Created tables for `merchants_categories`, `merchants_sub_categories`, [merchants](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/SubCategory.php#27-31), and `merchants_products_services`.
+- **Models**:
+    - [Category](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Category.php#9-27) (HasMany SubCategories)
+    - [SubCategory](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/SubCategory.php#9-32) (BelongsTo Category, HasMany Merchants)
+    - [Merchant](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Merchant.php#11-44) (BelongsTo User, SubCategory, Street; HasMany Products)
+    - [Product](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Product.php#9-27) (BelongsTo Merchant)
+- **Factories**: Created for all models with realistic fake data.
+
+### 2. Seeding
+- Created [CatalogSeeder](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Database/Seeders/CatalogSeeder.php#11-43) to populate the database.
+- **Verification Data**:
+    - Categories: 10
+    - SubCategories: 18
+    - Merchants: 80
+    - Products: 750
+
+### 3. Frontend (Livewire + Blade)
+- **Category Management**:
+    - [CategoryIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/CategoryIndex.php#11-114) Livewire component.
+    - [category-index.blade.php](file:///c:/xampp/htdocs/ElDaleel/resources/views/livewire/catalog/category-index.blade.php) with Spectrum design.
+- **SubCategory Management**:
+    - [SubCategoryIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/SubCategoryIndex.php#12-126) Livewire component.
+    - [sub-category-index.blade.php](file:///c:/xampp/htdocs/ElDaleel/resources/views/livewire/catalog/sub-category-index.blade.php) with Spectrum design.
+- **Merchant Management**:
+    - [MerchantIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/MerchantIndex.php#13-141) Livewire component.
+    - [merchant-index.blade.php](file:///c:/xampp/htdocs/ElDaleel/resources/views/livewire/catalog/merchant-index.blade.php) with Spectrum design.
+- **Routes**:
+    - `/admin/catalog/categories`
+    - `/admin/catalog/sub-categories`
+    - `/admin/catalog/merchants`
+
+### 4. Localization
+- English ([lang/en/catalog.php](file:///c:/xampp/htdocs/ElDaleel/lang/en/catalog.php)) and Arabic ([lang/ar/catalog.php](file:///c:/xampp/htdocs/ElDaleel/lang/ar/catalog.php)) translations implemented.
+
+## Verification
+- Ran `php artisan db:seed --class=Modules\Catalog\Database\Seeders\CatalogSeeder` successfully.
+- Verified database counts via Tinker.
+- Verified routes via `php artisan route:list`.
+
+## Notes
+- **Module Registration**: The [Catalog](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Database/Seeders/CatalogSeeder.php#11-43) module does not have a [module.json](file:///c:/xampp/htdocs/ElDaleel/Modules/Auth/module.json) file yet, so migrations were run explicitly path-based. Future improvements should include full module registration.
+- **Design**: Used `spectrum` design system tokens for consistency with Geography module.

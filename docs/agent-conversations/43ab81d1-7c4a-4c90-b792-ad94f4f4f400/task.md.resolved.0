@@ -1,0 +1,11 @@
+# Debugging Herd MCP Connection
+
+- [ ] Investigate Herd MCP server output [/]
+    - [ ] List available PHP versions in Herd bin directory
+    - [ ] Run Herd MCP command manually to check for "Deprecated" warnings or other errors
+    - [ ] Verify `herd-mcp.phar` path
+- [ ] Fix Herd MCP Configuration
+    - [ ] Switch to a stable PHP version (e.g., 8.3 or 8.4) if 8.5 is causing issues
+    - [ ] Update [mcp_config.json](file:///c:/Users/bolas/.gemini/antigravity/mcp_config.json)
+- [ ] Verify Fix
+    - [ ] Retry `mcp_herd_get_all_sites`

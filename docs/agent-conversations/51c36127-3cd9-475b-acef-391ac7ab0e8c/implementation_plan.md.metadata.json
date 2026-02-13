@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Plan for implementing the Public Product Catalog API including DTOs, Repositories, and Controllers.",
+  "updatedAt": "2026-02-07T03:26:42.590779200Z",
+  "version": "1"
+}

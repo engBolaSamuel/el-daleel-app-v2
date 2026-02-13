@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "I will fix the model references in `DatabaseSeeder.php` and `UserFactory.php` and ensure `GeographySeeder` is called.",
+  "updatedAt": "2026-02-07T17:21:07.137946Z"
+}

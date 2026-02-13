@@ -1,0 +1,29 @@
+# Task List
+
+- [/] Analyze project structure <!-- id: 0 -->
+    - [x] List root directory <!-- id: 1 -->
+    - [x] View composer.json for autoloading <!-- id: 2 -->
+    - [x] Explore `app` directory <!-- id: 3 -->
+    - [x] Explore `modules` or `src` or `Domain` directories if existing <!-- id: 4 -->
+    - [x] Explore `Modules/Geography` structure <!-- id: 4.1 -->
+    - [x] Explore `resources`, `routes`, `database`, `config` <!-- id: 5 -->
+    - [x] View `modules_statuses.json` and `module.json` <!-- id: 5.1 -->
+    - [x] View `routes/web.php` <!-- id: 5.2 -->
+    - [x] List `app/Livewire` content <!-- id: 5.3 -->
+    - [x] Check namespace of a Model in Modules <!-- id: 5.4 -->
+    - [x] View `app/Livewire/Geography` content <!-- id: 5.5 -->
+    - [x] List `resources/views` <!-- id: 5.6 -->
+    - [x] View `app/Livewire/Geography/ProvinceIndex.php` <!-- id: 5.7 -->
+    - [x] List `resources/views/livewire` <!-- id: 5.8 -->
+    - [x] List `app/Models` <!-- id: 5.9 -->
+- [x] Create `project-structure.md` <!-- id: 6 -->
+    - [x] Draft content based on analysis <!-- id: 7 -->
+    - [x] Write file <!-- id: 8 -->
+- [ ] Investigate DTO usage <!-- id: 9 -->
+    - [ ] Check `composer.json` for `spatie/laravel-data` <!-- id: 10 -->
+    - [x] Search for `Data` or `DTO` directories <!-- id: 11 -->
+    - [x] Search for `extends Data` or `Spatie\LaravelData` usage <!-- id: 12 -->
+    - [x] Inspect a Service class for data passing patterns <!-- id: 13 -->
+    - [x] Inspect `ProvinceIndex.php` for service usage <!-- id: 14 -->
+- [x] Update architecture for strict DTO usage <!-- id: 15 -->
+    - [x] Update `project-structure.md` strict DTO rules <!-- id: 16 -->

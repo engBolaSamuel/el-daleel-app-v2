@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Comprehensive manual testing guide for ElDaleel admin panel and API endpoints. Includes admin credentials, step-by-step testing procedures for all modules (Geography, Catalog, Sales, Recruitment), API testing with curl/Postman examples, and DTO verification checklist.",
+  "updatedAt": "2026-02-12T11:27:15.243900100Z"
+}

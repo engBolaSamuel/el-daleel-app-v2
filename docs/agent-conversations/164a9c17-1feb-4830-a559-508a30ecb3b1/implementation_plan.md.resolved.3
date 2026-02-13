@@ -1,0 +1,34 @@
+# Recruitment Module Implementation Plan
+
+## Goal Description
+Implement the Recruitment module to allow merchants to post jobs and users to apply for them. Admin interface will manage jobs and view applications.
+
+## Proposed Changes
+
+### Database Schema
+#### [MODIFY] [2026_01_01_000040_create_recruitment_tables.php]
+- Fix syntax error: `$table.foreignId` -> `$table->foreignId`.
+- Table `merchant_jobs`: Stores job postings.
+- Table `users_jobs`: Stores job applications.
+
+### Models (Modules/Recruitment/Models)
+- **Job**: Mapped to `merchant_jobs`. Relationships: [merchant](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/Order.php#29-33), `applications` (HasMany).
+- **JobApplication**: Mapped to `users_jobs`. Relationships: `job`, [user](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/Order.php#24-28).
+
+### Factories & Seeders
+- **JobFactory**: Generate dummy job postings.
+- **JobApplicationFactory**: Generate dummy applications.
+- **RecruitmentSeeder**: Populate database with jobs and applications.
+
+### Frontend (Livewire)
+- **JobIndex**: Admin view to list all jobs with filters (merchant, status).
+- **JobShow**: Admin view to see job details and list of applicants.
+
+## Verification Plan
+### Automated Tests
+- Run `php artisan db:seed --class=Modules\Recruitment\Database\Seeders\RecruitmentSeeder`
+- Verify data in database (Jobs, Applications).
+
+### Manual Verification
+- Navigate to `/admin/recruitment/jobs`.
+- View a job detail page.

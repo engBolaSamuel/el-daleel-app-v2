@@ -1,0 +1,26 @@
+# Implementation Plan - Debug Views
+
+The goal is to verify that all Livewire components in the application render correctly. To do this, I will create a comprehensive PHPUnit test suite.
+
+## Proposed Changes
+
+### Tests
+
+#### [NEW] [LivewireComponentsTest.php](file:///c:/Users/bolas/Herd/ElDaleel/tests/Feature/LivewireComponentsTest.php)
+
+I will create a new feature test file `tests/Feature/LivewireComponentsTest.php` that will include tests for every discovered Livewire component.
+
+The test class will:
+1.  Extend `Tests\TestCase`.
+2.  Include a test method for each component (e.g., `test_auth_login_renders`).
+3.  Each test will:
+    -   Act as an authenticated user if needed (e.g. for admin routes).
+    -   Use `Livewire::test(ComponentClass::class)` to mount the component.
+    -   Assert `assertStatus(200)`.
+    -   Handle simple parameter requirements if possible (mocking or seeding).
+
+## Verification Plan
+
+### Automated Tests
+- Run `vendor/bin/phpunit tests/Feature/LivewireComponentsTest.php`.
+- Analyze failures (e.g., matching database errors or missing parameters) and fix them iteratively.

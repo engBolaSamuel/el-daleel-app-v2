@@ -1,0 +1,38 @@
+# El Dalil System Implementation Plan - Phase 2
+
+## Goal Description
+Implement the **Base Architecture** (Service-Repository Pattern) and use the **Geography Module** as the reference implementation.
+
+## Proposed Changes
+### Base Architecture (Core)
+#### [NEW] [app/Core/BaseRepository.php](file:///c:/xampp/htdocs/test/app/Core/BaseRepository.php)
+- Abstract class implementing common Eloquent operations:
+    - `all()`, `find($id)`, `create(array $data)`, `update($id, array $data)`, `delete($id)`
+
+#### [NEW] [app/Core/BaseService.php](file:///c:/xampp/htdocs/test/app/Core/BaseService.php)
+- Base service class for common business logic wrapper methods.
+
+### Geography Module
+#### [NEW] Models
+- `app/Modules/Geography/Models/{Province, Area, Center, Street}.php`
+- Define relationships (`hasMany`, `belongsTo`).
+
+#### [NEW] Repositories
+- `app/Modules/Geography/Repositories/ProvinceRepository.php` (extends BaseRepository)
+- *Note: Area/Center/Street repositories will follow similar pattern.*
+
+#### [NEW] Services
+- `app/Modules/Geography/Services/ProvinceService.php` (extends BaseService)
+- Handle business logic for Provinces (e.g., retrieving with areas).
+
+#### [NEW] Controllers
+- `app/Modules/Geography/Controllers/ProvinceController.php`
+- Expose API endpoints using the Service.
+
+## Verification Plan
+### Automated Verification
+- Create a feature test `tests/Feature/GeographyTest.php`.
+- Test API endpoints: `GET /api/provinces`, `GET /api/provinces/{id}`.
+
+### Manual Verification
+- Use Postman or Browser to hit `http://localhost/test/public/api/provinces`.

@@ -1,0 +1,7 @@
+# Task: Debug and Verify All Views
+
+- [ ] Analyze application logs for view-related errors <!-- id: 0 -->
+- [ ] List all Livewire components in `resources/views/livewire` <!-- id: 1 -->
+- [ ] Identify the purpose of `resources/views/components/⚡dashboard.test.php` and determine if similar tests should be created for other components <!-- id: 2 -->
+- [ ] Run existing tests or create new ones to verify view rendering <!-- id: 3 -->
+- [ ] Fix any issues found during analysis or testing <!-- id: 4 -->

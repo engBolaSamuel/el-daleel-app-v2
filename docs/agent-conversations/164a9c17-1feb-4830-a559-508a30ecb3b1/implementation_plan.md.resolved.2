@@ -1,0 +1,45 @@
+# Sales Module Implementation Plan
+
+## Goal Description
+Implement the Sales module to handle Orders, Order Items, and Transactions. This allows users to place orders and admins/merchants to manage them.
+
+## Proposed Changes
+
+### Database Schema
+#### [NEW] [2026_01_01_000033_create_transactions_table.php]
+- [id](file:///c:/xampp/htdocs/ElDaleel/app/Providers/AppServiceProvider.php#7-25)
+- `order_id` (FK to `order_head`)
+- `transaction_ref` (string, unique)
+- `payment_method` (string)
+- `amount` (decimal)
+- `status` (enum: pending, paid, failed, refunded)
+- `payload` (json, nullable)
+- `timestamps`
+
+#### [MODIFY] [2026_01_01_000030_create_order_head_table.php]
+- Add `payment_status` column.
+- Add `shipping_address` column (text or json).
+
+### Models (Modules/Sales/Models)
+- **Order**: Mapped to `order_head` table. Relationships: [user](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Merchant.php#24-28), [merchant](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Product.php#22-26), `items`, `transactions`.
+- **OrderItem**: Mapped to `order_details` table. Relationships: `order`, [product](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Merchant.php#39-43).
+- **Transaction**: Mapped to `transactions` table. Relationships: `order`.
+
+### Factories & Seeders
+- **OrderFactory**: Generate dummy orders.
+- **OrderItemFactory**: Generate items for orders.
+- **TransactionFactory**: Generate dummy transactions.
+- **SalesSeeder**: Populate database with orders.
+
+### Frontend (Livewire)
+- **OrderIndex**: Admin view to list all orders with filters (status, merchant).
+- **OrderShow**: Admin view to see order details, items, and transaction history.
+
+## Verification Plan
+### Automated Tests
+- Run `php artisan db:seed --class=Modules\Sales\Database\Seeders\SalesSeeder`
+- Verify data in database (Orders, Items, Transactions).
+
+### Manual Verification
+- Navigate to `/admin/sales/orders`.
+- View an order detail page.

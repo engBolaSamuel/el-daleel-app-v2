@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Plan to fix view rendering issues by building frontend assets, registering the missing 'layouts' namespace, and running migrations.",
+  "updatedAt": "2026-02-10T02:03:15.154332Z"
+}

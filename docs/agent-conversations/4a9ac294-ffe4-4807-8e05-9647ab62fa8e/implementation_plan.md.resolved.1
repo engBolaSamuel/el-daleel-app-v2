@@ -1,0 +1,28 @@
+# Implementation Plan - Debug Views with Pest
+
+The goal is to verify that all Livewire components in the application render correctly using Pest.
+
+## Proposed Changes
+
+### Installation
+- Install `pestphp/pest` and `pestphp/pest-plugin-laravel` as dev dependencies.
+- Initialize Pest if not already initialized.
+
+### Tests
+
+#### [NEW] [LivewireComponentsTest.php](file:///c:/Users/bolas/Herd/ElDaleel/tests/Feature/LivewireComponentsTest.php)
+
+I will create a new feature test file `tests/Feature/LivewireComponentsTest.php` using Pest syntax.
+
+The test file will:
+1.  Use the `it` or [test](file:///c:/Users/bolas/Herd/ElDaleel/tests/Feature/ExampleTest.php#10-19) function for each component.
+2.  Each test will:
+    -   Act as an authenticated user if needed.
+    -   Use `Livewire::test(ComponentClass::class)` to mount the component.
+    -   Assert `assertStatus(200)`.
+
+## Verification Plan
+
+### Automated Tests
+- Run `vendor/bin/pest tests/Feature/LivewireComponentsTest.php`.
+- Analyze failures and fix them iteratively.

@@ -1,0 +1,21 @@
+# Walkthrough - Debugging Views
+
+I have set up a comprehensive test suite to verify the rendering of all Livewire components.
+
+## Changes
+
+### Tests
+#### [NEW] [LivewireComponentsTest.php](file:///c:/Users/bolas/Herd/ElDaleel/tests/Feature/LivewireComponentsTest.php)
+Contains Pest tests for:
+- Public pages (Home, Search, JobIndex)
+- Auth pages (Login, Register)
+- User Dashboard
+- Admin Dashboard
+- Admin Geography Sections (Provinces, Areas, Centers, Streets)
+- Admin Catalog Sections (Categories, SubCategories, Merchants)
+- Sales and Recruitment Indexes
+
+## Verification Results
+
+### Automated Tests
+I am currently running the tests. Failed tests will indicate views that have errors (e.g., missing variables, syntax errors in Blade, or database connection issues).

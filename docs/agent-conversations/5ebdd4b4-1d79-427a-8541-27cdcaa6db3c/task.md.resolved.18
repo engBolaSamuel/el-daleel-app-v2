@@ -1,0 +1,12 @@
+# Troubleshoot PHP Version Persistence
+
+- [x] Diagnose Environment Variables
+    - [x] Check User PATH (Confirmed correct: Herd is first)
+    - [x] Check System PATH (Clean)
+- [x] Re-Diagnose Persistence
+    - [x] Check User Registry (Clean)
+    - [ ] Check PowerShell Profile (Found file, checking content)
+- [ ] Apply Fix
+    - [ ] Remove override from Profile if found
+- [ ] Verify
+    - [ ] Run `php -v`

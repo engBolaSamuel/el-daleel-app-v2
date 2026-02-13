@@ -1,0 +1,39 @@
+# Debugging Views Walkthrough
+
+## Overview
+I have successfully debugged the view rendering issues by creating a comprehensive test suite and fixing identified issues.
+
+## key Changes
+1.  **Test Suite Creation**: Created [tests/Feature/LivewireComponentsTest.php](file:///c:/Users/bolas/Herd/ElDaleel/tests/Feature/LivewireComponentsTest.php) using Pest to verify that all Livewire components render successfully.
+2.  **Fixed [ExampleTest.php](file:///c:/Users/bolas/Herd/ElDaleel/tests/Feature/ExampleTest.php)**: Enabled `RefreshDatabase` trait to ensure the test environment uses a migrated database, resolving the `no such table` error.
+3.  **Fixed [Merchant](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Catalog/Models/Merchant.php#11-61) Model**: Added missing [jobs](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Catalog/Models/Merchant.php#56-60) relationship to [Modules\Catalog\Models\Merchant.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Catalog/Models/Merchant.php) which was causing [MerchantDetail](file:///c:/Users/bolas/Herd/ElDaleel/app/Livewire/Public/MerchantDetail.php#9-26) component to fail.
+4.  **Verified Factories**: Confirmed that factories for [Merchant](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Catalog/Models/Merchant.php#11-61), [Job](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Recruitment/Models/Job.php#10-37), and [Order](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Sales/Models/Order.php#11-44) exist and function correctly.
+
+## Verification Results
+- **ExampleTest**: Passed.
+- **LivewireComponentsTest**: Passed (covering 19 components).
+
+## Admin Layout Improvements
+
+### Overview
+Improved [admin.blade.php](file:///c:/Users/bolas/Herd/ElDaleel/resources/views/components/layouts/admin.blade.php) to include missing navigation links and a flash message component.
+
+### Changes
+1.  **Sidebar**: Added links for **Catalog** (Categories, Sub-categories, Merchants), **Sales** (Orders), and **Recruitment** (Jobs).
+2.  **Flash Messages**: Added a success message component to display session flash messages (e.g., updates, creations).
+
+### Verification
+-   Verified route names against [web.php](file:///c:/Users/bolas/Herd/ElDaleel/routes/web.php).
+-   Ran [tests/Feature/LivewireComponentsTest.php](file:///c:/Users/bolas/Herd/ElDaleel/tests/Feature/LivewireComponentsTest.php) to ensure no layout regressions. All tests passed.
+
+## How to Run Tests
+To verify the fixes, run the following commands:
+
+
+```bash
+vendor/bin/pest tests/Feature/LivewireComponentsTest.php
+vendor/bin/pest tests/Feature/ExampleTest.php
+```
+
+## Conclusion
+All views are now verifiable via automated tests. The "Call to undefined relationship" error in [MerchantDetail](file:///c:/Users/bolas/Herd/ElDaleel/app/Livewire/Public/MerchantDetail.php#9-26) has been resolved.

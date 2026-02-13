@@ -1,0 +1,299 @@
+{
+    "engine": "mysql",
+    "tables": {
+        "merchants": {
+            "columns": {
+                "id": {
+                    "type": "bigint"
+                },
+                "user_id": {
+                    "type": "bigint"
+                },
+                "sub_category_id": {
+                    "type": "bigint"
+                },
+                "street_id": {
+                    "type": "bigint"
+                },
+                "name": {
+                    "type": "varchar"
+                },
+                "commission_rate": {
+                    "type": "decimal"
+                },
+                "created_at": {
+                    "type": "timestamp"
+                },
+                "updated_at": {
+                    "type": "timestamp"
+                },
+                "deleted_at": {
+                    "type": "timestamp"
+                }
+            },
+            "indexes": {
+                "merchants_street_id_foreign": {
+                    "columns": [
+                        "street_id"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                },
+                "merchants_sub_category_id_foreign": {
+                    "columns": [
+                        "sub_category_id"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                },
+                "merchants_user_id_foreign": {
+                    "columns": [
+                        "user_id"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                },
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                }
+            },
+            "foreign_keys": [
+                {
+                    "name": "merchants_street_id_foreign",
+                    "columns": [
+                        "street_id"
+                    ],
+                    "foreign_schema": "el_daleel",
+                    "foreign_table": "streets",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "restrict",
+                    "on_delete": "restrict"
+                },
+                {
+                    "name": "merchants_sub_category_id_foreign",
+                    "columns": [
+                        "sub_category_id"
+                    ],
+                    "foreign_schema": "el_daleel",
+                    "foreign_table": "merchants_sub_categories",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "restrict",
+                    "on_delete": "restrict"
+                },
+                {
+                    "name": "merchants_user_id_foreign",
+                    "columns": [
+                        "user_id"
+                    ],
+                    "foreign_schema": "el_daleel",
+                    "foreign_table": "users",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "restrict",
+                    "on_delete": "cascade"
+                }
+            ],
+            "triggers": [],
+            "check_constraints": []
+        },
+        "merchants_categories": {
+            "columns": {
+                "id": {
+                    "type": "bigint"
+                },
+                "name_en": {
+                    "type": "varchar"
+                },
+                "name_ar": {
+                    "type": "varchar"
+                },
+                "slug": {
+                    "type": "varchar"
+                },
+                "created_at": {
+                    "type": "timestamp"
+                },
+                "updated_at": {
+                    "type": "timestamp"
+                },
+                "deleted_at": {
+                    "type": "timestamp"
+                }
+            },
+            "indexes": {
+                "merchants_categories_slug_unique": {
+                    "columns": [
+                        "slug"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": false
+                },
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                }
+            },
+            "foreign_keys": [],
+            "triggers": [],
+            "check_constraints": []
+        },
+        "merchants_products_services": {
+            "columns": {
+                "id": {
+                    "type": "bigint"
+                },
+                "merchant_id": {
+                    "type": "bigint"
+                },
+                "type": {
+                    "type": "enum"
+                },
+                "name_en": {
+                    "type": "varchar"
+                },
+                "name_ar": {
+                    "type": "varchar"
+                },
+                "price": {
+                    "type": "decimal"
+                },
+                "stock_qty": {
+                    "type": "int"
+                },
+                "created_at": {
+                    "type": "timestamp"
+                },
+                "updated_at": {
+                    "type": "timestamp"
+                },
+                "deleted_at": {
+                    "type": "timestamp"
+                }
+            },
+            "indexes": {
+                "merchants_products_services_merchant_id_foreign": {
+                    "columns": [
+                        "merchant_id"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                },
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                }
+            },
+            "foreign_keys": [
+                {
+                    "name": "merchants_products_services_merchant_id_foreign",
+                    "columns": [
+                        "merchant_id"
+                    ],
+                    "foreign_schema": "el_daleel",
+                    "foreign_table": "merchants",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "restrict",
+                    "on_delete": "cascade"
+                }
+            ],
+            "triggers": [],
+            "check_constraints": []
+        },
+        "merchants_sub_categories": {
+            "columns": {
+                "id": {
+                    "type": "bigint"
+                },
+                "category_id": {
+                    "type": "bigint"
+                },
+                "name_en": {
+                    "type": "varchar"
+                },
+                "name_ar": {
+                    "type": "varchar"
+                },
+                "slug": {
+                    "type": "varchar"
+                },
+                "created_at": {
+                    "type": "timestamp"
+                },
+                "updated_at": {
+                    "type": "timestamp"
+                },
+                "deleted_at": {
+                    "type": "timestamp"
+                }
+            },
+            "indexes": {
+                "merchants_sub_categories_category_id_foreign": {
+                    "columns": [
+                        "category_id"
+                    ],
+                    "type": "btree",
+                    "is_unique": false,
+                    "is_primary": false
+                },
+                "merchants_sub_categories_slug_unique": {
+                    "columns": [
+                        "slug"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": false
+                },
+                "primary": {
+                    "columns": [
+                        "id"
+                    ],
+                    "type": "btree",
+                    "is_unique": true,
+                    "is_primary": true
+                }
+            },
+            "foreign_keys": [
+                {
+                    "name": "merchants_sub_categories_category_id_foreign",
+                    "columns": [
+                        "category_id"
+                    ],
+                    "foreign_schema": "el_daleel",
+                    "foreign_table": "merchants_categories",
+                    "foreign_columns": [
+                        "id"
+                    ],
+                    "on_update": "restrict",
+                    "on_delete": "cascade"
+                }
+            ],
+            "triggers": [],
+            "check_constraints": []
+        }
+    }
+}

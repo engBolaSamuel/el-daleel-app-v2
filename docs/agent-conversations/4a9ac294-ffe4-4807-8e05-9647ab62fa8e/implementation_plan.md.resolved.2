@@ -1,0 +1,39 @@
+# Implementation Plan - Improve Admin Layout
+
+The goal is to enhance the [admin.blade.php](file:///c:/Users/bolas/Herd/ElDaleel/resources/views/components/layouts/admin.blade.php) layout by adding missing navigation links and user feedback mechanisms.
+
+## Proposed Changes
+
+### [resources/views/components/layouts/admin.blade.php](file:///c:/Users/bolas/Herd/ElDaleel/resources/views/components/layouts/admin.blade.php)
+
+I will update the sidebar navigation to include links for:
+-   **Catalog**: Categories, Sub-categories, Merchants.
+-   **Sales**: Orders.
+-   **Recruitment**: Jobs.
+
+I will also add a flash message section to display success/error notifications.
+
+#### Sidebar Structure
+```html
+<!-- Catalog -->
+<div class="mt-6 mb-2 px-3">
+    <span class="...">{{ __('catalog.catalog') }}</span>
+</div>
+<a href="{{ route('admin.catalog.categories') }}">...</a>
+<!-- ... other links ... -->
+```
+
+#### Flash Message
+```html
+@if (session()->has('message'))
+    <div class="spectrum-Alert spectrum-Alert--success">
+        ...
+        {{ session('message') }}
+    </div>
+@endif
+```
+
+## Verification Plan
+
+### Automated Tests
+- Run `vendor/bin/pest tests/Feature/LivewireComponentsTest.php` to ensure no regressions in layout rendering.

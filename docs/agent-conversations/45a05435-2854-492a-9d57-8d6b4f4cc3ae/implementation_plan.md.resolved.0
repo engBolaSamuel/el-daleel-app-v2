@@ -1,0 +1,120 @@
+# Implementing Strict DTO Architecture
+
+## Goal
+
+Migrate the ElDaleel application from array-based data transfer to strict DTO usage using `spatie/laravel-data`. This will improve type safety, validation, and code maintainability across all modules.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Breaking Changes:** This refactoring will modify all Service method signatures and Livewire component interactions with Services. Existing code that passes arrays will need to be updated.
+
+> [!WARNING]
+> **Scope:** This is a significant architectural change affecting all 5 modules (Geography, Catalog, Sales, Recruitment, Auth). We should prioritize which modules to migrate first or proceed with all modules simultaneously.
+
+**Questions for Review:**
+1. Should we migrate all modules at once, or start with a single module (e.g., Geography) as a pilot?
+2. Do you want DTOs for both **input** (create/update) and **output** (API responses), or just input?
+3. Should we create DTOs for nested relationships (e.g., `ProvinceData` with `AreaData[]`)?
+
+---
+
+## Proposed Changes
+
+### Geography Module
+
+#### [NEW] [Modules/Geography/Data/ProvinceData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Geography/Data/ProvinceData.php)
+Create DTO for Province entity with validation rules.
+
+#### [NEW] [Modules/Geography/Data/AreaData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Geography/Data/AreaData.php)
+Create DTO for Area entity with validation rules.
+
+#### [NEW] [Modules/Geography/Data/CenterData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Geography/Data/CenterData.php)
+Create DTO for Center entity with validation rules.
+
+#### [NEW] [Modules/Geography/Data/StreetData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Geography/Data/StreetData.php)
+Create DTO for Street entity with validation rules.
+
+#### [MODIFY] [Modules/Geography/Services/ProvinceService.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Geography/Services/ProvinceService.php)
+Update method signatures to accept DTOs instead of arrays:
+- [createProvince(array $data)](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Geography/Services/ProvinceService.php#22-26) → [createProvince(ProvinceData $data)](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Geography/Services/ProvinceService.php#22-26)
+- Add similar updates for update methods
+
+#### [MODIFY] [Modules/Geography/Services/AreaService.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Geography/Services/AreaService.php)
+Update method signatures to accept `AreaData` instead of arrays.
+
+#### [MODIFY] [app/Livewire/Geography/ProvinceIndex.php](file:///c:/Users/bolas/Herd/ElDaleel/app/Livewire/Geography/ProvinceIndex.php)
+Update to create DTOs from form data before passing to service:
+- Convert `$this->validate()` result to `ProvinceData::from($validated)`
+- Pass DTO to service methods
+
+#### [MODIFY] [app/Livewire/Geography/AreaIndex.php](file:///c:/Users/bolas/Herd/ElDaleel/app/Livewire/Geography/AreaIndex.php)
+Similar updates for Area management.
+
+#### [MODIFY] [app/Livewire/Geography/CenterIndex.php](file:///c:/Users/bolas/Herd/ElDaleel/app/Livewire/Geography/CenterIndex.php)
+Similar updates for Center management.
+
+#### [MODIFY] [app/Livewire/Geography/StreetIndex.php](file:///c:/Users/bolas/Herd/ElDaleel/app/Livewire/Geography/StreetIndex.php)
+Similar updates for Street management.
+
+---
+
+### Catalog Module
+
+#### [NEW] [Modules/Catalog/Data/CategoryData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Catalog/Data/CategoryData.php)
+Create DTO for Category entity.
+
+#### [NEW] [Modules/Catalog/Data/SubCategoryData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Catalog/Data/SubCategoryData.php)
+Create DTO for SubCategory entity.
+
+#### [NEW] [Modules/Catalog/Data/MerchantData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Catalog/Data/MerchantData.php)
+Create DTO for Merchant entity.
+
+#### [MODIFY] Catalog Services and Livewire Components
+Update all Catalog services and Livewire components to use DTOs.
+
+---
+
+### Sales Module
+
+#### [NEW] [Modules/Sales/Data/OrderData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Sales/Data/OrderData.php)
+Create DTO for Order entity.
+
+#### [MODIFY] Sales Services and Livewire Components
+Update all Sales services and Livewire components to use DTOs.
+
+---
+
+### Recruitment Module
+
+#### [NEW] [Modules/Recruitment/Data/JobData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Recruitment/Data/JobData.php)
+Create DTO for Job entity.
+
+#### [MODIFY] Recruitment Services and Livewire Components
+Update all Recruitment services and Livewire components to use DTOs.
+
+---
+
+### Auth Module
+
+#### [NEW] [Modules/Auth/Data/LoginData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Auth/Data/LoginData.php)
+Create DTO for login credentials.
+
+#### [NEW] [Modules/Auth/Data/RegisterData.php](file:///c:/Users/bolas/Herd/ElDaleel/Modules/Auth/Data/RegisterData.php)
+Create DTO for registration data.
+
+#### [MODIFY] Auth Services and Livewire Components
+Update all Auth services and Livewire components to use DTOs.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- Run existing test suite to ensure no regressions
+- Add new tests for DTO validation rules
+
+### Manual Verification
+- Test CRUD operations for each module through the UI
+- Verify validation messages display correctly
+- Confirm data integrity in database after operations

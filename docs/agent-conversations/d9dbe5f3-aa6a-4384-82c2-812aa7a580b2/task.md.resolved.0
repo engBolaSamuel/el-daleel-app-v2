@@ -1,0 +1,5 @@
+# Task: Fix PHP 8.5 Deprecation Warnings
+
+- [ ] Fix `PDO::MYSQL_ATTR_SSL_CA` deprecation in [config/database.php](file:///C:/Users/bolas/Herd/ElDaleel/config/database.php)
+    - [ ] Replace usage in `mysql` connection
+    - [ ] Replace usage in `mariadb` connection

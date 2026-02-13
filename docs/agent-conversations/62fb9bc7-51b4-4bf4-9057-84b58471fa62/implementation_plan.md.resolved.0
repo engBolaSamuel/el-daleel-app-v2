@@ -1,0 +1,17 @@
+# XAMPP Setup Verification Plan
+
+## Goal Description
+Verify that the local XAMPP environment is correctly serving PHP files from the `test` directory and that the MySQL database is accessible. Use default XAMPP credentials to test connectivity.
+
+## Proposed Changes
+### Project Root
+#### [NEW] [index.php](file:///c:/xampp/htdocs/test/index.php)
+- Basic HTML/PHP file to display "Hello from XAMPP" and `phpinfo()`.
+
+#### [NEW] [db_check.php](file:///c:/xampp/htdocs/test/db_check.php)
+- PHP script to attempt a PDO connection to `localhost` with user `root` and empty password.
+
+## Verification Plan
+### Manual Verification
+1.  User opens `http://localhost/test/index.php` to verify PHP.
+2.  User opens `http://localhost/test/db_check.php` to verify MySQL connection.

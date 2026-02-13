@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "This task aims to fix the `Class \"Pdo\\Mysql\" not found` error in CLI (PHP 8.2) while maintaining compatibility with newer PHP versions.\nThe fix involves using a conditional check in `config/database.php`.\nThen, `mcp_config.json` will be updated to point to the correct PHP executable.",
+  "updatedAt": "2026-02-10T00:44:17.579767500Z"
+}

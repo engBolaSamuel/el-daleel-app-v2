@@ -1,0 +1,20 @@
+# El Dalil System Implementation Task List
+
+- [x] Verify XAMPP Environment
+- [x] Install Laravel Framework <!-- id: 6 -->
+- [x] Configure Environment (.env) <!-- id: 7 -->
+- [x] Create Modular Structure (app/Modules) <!-- id: 8 -->
+- [x] Implement Database Migrations <!-- id: 9 -->
+    - [x] Geography Module <!-- id: 10 -->
+    - [x] Auth & RBAC Module <!-- id: 11 -->
+    - [x] Merchants & Catalog Module <!-- id: 12 -->
+    - [x] Sales & Orders Module <!-- id: 13 -->
+    - [x] Recruitment Module <!-- id: 14 -->
+- [x] Generate Service & Repository Classes <!-- id: 15 -->
+    - [x] Implement Base Repository & Service (Core) <!-- id: 16 -->
+    - [x] Implement Geography Module (Reference) <!-- id: 17 -->
+    - [ ] Implement remaining modules <!-- id: 18 -->
+        - [ ] Auth & RBAC Module <!-- id: 19 -->
+        - [ ] Merchants & Catalog Module <!-- id: 20 -->
+        - [ ] Sales & Orders Module <!-- id: 21 -->
+        - [ ] Recruitment Module <!-- id: 22 -->

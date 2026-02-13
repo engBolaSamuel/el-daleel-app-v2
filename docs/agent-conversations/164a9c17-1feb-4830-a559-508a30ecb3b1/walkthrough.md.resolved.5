@@ -1,0 +1,85 @@
+# Project Implementation Walkthrough
+
+## Overview
+This walkthrough details the implementation of the **Catalog**, **Sales**, **Recruitment** modules, the **Public Frontend**, and **User Authentication**.
+
+## Catalog Module
+### 1. Database Schema
+- **Migrations**: Created tables for `merchants_categories`, `merchants_sub_categories`, [merchants](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/SubCategory.php#27-31), and `merchants_products_services`.
+- **Models**: [Category](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Category.php#9-27), [SubCategory](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/SubCategory.php#9-32), [Merchant](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Merchant.php#11-56), [Product](file:///c:/xampp/htdocs/ElDaleel/Modules/Catalog/Models/Product.php#9-27).
+- **Factories**: Created for all models.
+
+### 2. Frontend
+- **Livewire**: [CategoryIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/CategoryIndex.php#11-114), [SubCategoryIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/SubCategoryIndex.php#12-126), [MerchantIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Catalog/MerchantIndex.php#13-141).
+- **Routes**: `/admin/catalog/*`
+
+## Sales Module
+### 1. Database Schema
+- **Migrations**: 
+    - Updated `order_head` with `payment_status` and `shipping_address`.
+    - Created [transactions](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/Order.php#39-43) table.
+- **Models**: [Order](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/Order.php#11-44), [OrderItem](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/OrderItem.php#10-37), [Transaction](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Models/Transaction.php#9-31).
+- **Factories**: Created for all models.
+
+### 2. Seeding
+- Created [SalesSeeder](file:///c:/xampp/htdocs/ElDaleel/Modules/Sales/Database/Seeders/SalesSeeder.php#10-28).
+- **Verification Data**:
+    - Orders: 20
+    - Transactions: 20
+    - OrderItems: ~67
+
+### 3. Frontend (Livewire + Blade)
+- **Order Management**:
+    - [OrderIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Sales/OrderIndex.php#10-43): List all orders with status/search filters.
+    - [OrderShow](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Sales/OrderShow.php#9-32): Detailed view of items, customer info, and transaction history.
+- **Routes**:
+    - `/admin/sales/orders`
+    - `/admin/sales/orders/{id}`
+
+## Recruitment Module
+### 1. Database Schema
+- **Migrations**:
+    - Fixed syntax error in [create_recruitment_tables.php](file:///c:/xampp/htdocs/ElDaleel/Modules/Recruitment/Database/Migrations/2026_01_01_000040_create_recruitment_tables.php).
+    - `merchant_jobs`: Stores job postings.
+    - `users_jobs`: Stores job applications.
+- **Models**: [Job](file:///c:/xampp/htdocs/ElDaleel/Modules/Recruitment/Models/Job.php#10-37), [JobApplication](file:///c:/xampp/htdocs/ElDaleel/Modules/Recruitment/Models/JobApplication.php#10-33).
+- **Factories**: Created for all models.
+
+### 2. Seeding
+- Created [RecruitmentSeeder](file:///c:/xampp/htdocs/ElDaleel/Modules/Recruitment/Database/Seeders/RecruitmentSeeder.php#9-22).
+- **Verification Data**:
+    - Jobs: 15
+    - Applications: ~55
+
+### 3. Frontend (Livewire + Blade)
+- **Job Management**:
+    - [JobIndex](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Recruitment/JobIndex.php#10-41): List all jobs with search and filters.
+    - [JobShow](file:///c:/xampp/htdocs/ElDaleel/app/Livewire/Recruitment/JobShow.php#9-31): Detail view showing job info and list of applicants.
+- **Routes**:
+    - `/admin/recruitment/jobs`
+    - `/admin/recruitment/jobs/{id}`
+
+## Public Frontend & Authentication
+### 1. Layout & Home
+- Created [components/layouts/public.blade.php](file:///c:/xampp/htdocs/ElDaleel/resources/views/components/layouts/public.blade.php).
+- **Home Page** (`/`): Features Hero section with Search, Popular Categories, and Latest Merchants.
+
+### 2. Search & Discovery
+- **Search Page** (`/search`): Filters by keyword, category, and province. Displays merchant grid.
+- **Merchant Detail** (`/merchant/{id}`): Displays merchant info, covers, logos, products, services, and job openings.
+
+### 3. Authentication & User Dashboard
+- **Registration** (`/register`): Livewire component for new user signup.
+- **Login** (`/login`): Redirects admins to Dashboard, users to Home.
+- **User Dashboard** (`/user/dashboard`): Lists user's job applications and their status.
+
+### 4. Job Applications
+- **Job Listing** (`/jobs`): Public list of active job postings.
+- **Apply Flow**: Authenticated users can click "Apply", upload a CV via modal, and track the status in their dashboard.
+
+## Verification
+- Ran all seeders successfully.
+- Verified database counts via Tinker.
+- Verified routes via `php artisan route:list`.
+- All admin and public routes are registered and functional.
+- User flow (Register -> Apply -> Dashboard) verified.

@@ -1,0 +1,14 @@
+# Troubleshoot PHP Version Persistence
+
+- [x] Diagnose Environment Variables
+    - [x] Check User PATH (Confirmed correct: Herd is first)
+    - [x] Check System PATH (Confirmed XAMPP was present & removed)
+- [ ] Re-Diagnose Persistence
+    - [ ] Check User Registry for XAMPP (Maybe I missed it?)
+    - [ ] Check System Registry for XAMPP (Did removal fail/revert?)
+    - [ ] Check for other Environment Variables (e.g. `PHP_HOME`)
+- [ ] Apply Fix
+    - [ ] Remove from User Registry if found
+    - [ ] Remove from System Registry if found (again)
+- [ ] Verify
+    - [ ] Run `php -v` in simulated session

@@ -1,0 +1,11 @@
+# Task: Fix PHP 8.5 Deprecation Warnings
+
+- [x] Fix `PDO::MYSQL_ATTR_SSL_CA` deprecation in [config/database.php](file:///C:/Users/bolas/Herd/ElDaleel/config/database.php)
+    - [x] Replace usage in `mysql` connection
+    - [x] Replace usage in `mariadb` connection
+
+- [ ] Fix `Class "Pdo\Mysql" not found` error in [config/database.php](file:///C:/Users/bolas/Herd/ElDaleel/config/database.php)
+    - [ ] Add conditional check for `\Pdo\Mysql::ATTR_SSL_CA`
+- [ ] Update [mcp_config.json](file:///c:/Users/bolas/.gemini/antigravity/mcp_config.json) with correct paths
+    - [ ] Update `laravel-boost` command to use system [php](file:///C:/Users/bolas/Herd/ElDaleel/config/database.php)
+    - [ ] Update `laravel-boost` args to point to correct `artisan` path

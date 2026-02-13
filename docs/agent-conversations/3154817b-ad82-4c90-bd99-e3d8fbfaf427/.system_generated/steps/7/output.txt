@@ -1,0 +1,942 @@
+[
+    {
+        "name": "_complete",
+        "description": "Internal command to provide shell completion suggestions"
+    },
+    {
+        "name": "about",
+        "description": "Display basic information about your application"
+    },
+    {
+        "name": "auth:clear-resets",
+        "description": "Flush expired password reset tokens"
+    },
+    {
+        "name": "boost:add-skill",
+        "description": "Add skills from a remote GitHub repository"
+    },
+    {
+        "name": "boost:execute-tool",
+        "description": "Execute a Boost MCP tool in isolation (internal command)"
+    },
+    {
+        "name": "boost:install",
+        "description": ""
+    },
+    {
+        "name": "boost:mcp",
+        "description": "Starts Laravel Boost (usually from mcp.json)"
+    },
+    {
+        "name": "boost:update",
+        "description": "Update the Laravel Boost guidelines & skills to the latest guidance"
+    },
+    {
+        "name": "cache:clear",
+        "description": "Flush the application cache"
+    },
+    {
+        "name": "cache:forget",
+        "description": "Remove an item from the cache"
+    },
+    {
+        "name": "cache:prune-stale-tags",
+        "description": "Prune stale cache tags from the cache (Redis only)"
+    },
+    {
+        "name": "cache:table",
+        "description": "Create a migration for the cache database table"
+    },
+    {
+        "name": "channel:list",
+        "description": "List all registered private broadcast channels"
+    },
+    {
+        "name": "clear-compiled",
+        "description": "Remove the compiled class file"
+    },
+    {
+        "name": "completion",
+        "description": "Dump the shell completion script"
+    },
+    {
+        "name": "config:cache",
+        "description": "Create a cache file for faster configuration loading"
+    },
+    {
+        "name": "config:clear",
+        "description": "Remove the configuration cache file"
+    },
+    {
+        "name": "config:make",
+        "description": "Create a new configuration file"
+    },
+    {
+        "name": "config:publish",
+        "description": "Publish configuration files to your application"
+    },
+    {
+        "name": "config:show",
+        "description": "Display all of the values for a given configuration file or key"
+    },
+    {
+        "name": "data:cache-structures",
+        "description": "Cache the internal data structures"
+    },
+    {
+        "name": "db",
+        "description": "Start a new database CLI session"
+    },
+    {
+        "name": "db:monitor",
+        "description": "Monitor the number of connections on the specified database"
+    },
+    {
+        "name": "db:seed",
+        "description": "Seed the database with records"
+    },
+    {
+        "name": "db:show",
+        "description": "Display information about the given database"
+    },
+    {
+        "name": "db:table",
+        "description": "Display information about the given database table"
+    },
+    {
+        "name": "db:wipe",
+        "description": "Drop all tables, views, and types"
+    },
+    {
+        "name": "docs",
+        "description": "Access the Laravel documentation"
+    },
+    {
+        "name": "down",
+        "description": "Put the application into maintenance \/ demo mode"
+    },
+    {
+        "name": "env",
+        "description": "Display the current framework environment"
+    },
+    {
+        "name": "env:decrypt",
+        "description": "Decrypt an environment file"
+    },
+    {
+        "name": "env:encrypt",
+        "description": "Encrypt an environment file"
+    },
+    {
+        "name": "event:cache",
+        "description": "Discover and cache the application's events and listeners"
+    },
+    {
+        "name": "event:clear",
+        "description": "Clear all cached events and listeners"
+    },
+    {
+        "name": "event:generate",
+        "description": "Generate the missing events and listeners based on registration"
+    },
+    {
+        "name": "event:list",
+        "description": "List the application's events and listeners"
+    },
+    {
+        "name": "help",
+        "description": "Display help for a command"
+    },
+    {
+        "name": "inspire",
+        "description": "Display an inspiring quote"
+    },
+    {
+        "name": "install:api",
+        "description": "Create an API routes file and install Laravel Sanctum or Laravel Passport"
+    },
+    {
+        "name": "install:broadcasting",
+        "description": "Create a broadcasting channel routes file"
+    },
+    {
+        "name": "invoke-serialized-closure",
+        "description": "Invoke the given serialized closure"
+    },
+    {
+        "name": "key:generate",
+        "description": "Set the application key"
+    },
+    {
+        "name": "lang:publish",
+        "description": "Publish all language files that are available for customization"
+    },
+    {
+        "name": "list",
+        "description": "List commands"
+    },
+    {
+        "name": "livewire:attribute",
+        "description": "Create a new Livewire attribute class"
+    },
+    {
+        "name": "livewire:config",
+        "description": "Publish Livewire config file"
+    },
+    {
+        "name": "livewire:configure-s3-upload-cleanup",
+        "description": "Configure temporary file upload s3 directory to automatically cleanup files older than 24hrs"
+    },
+    {
+        "name": "livewire:convert",
+        "description": "Convert a Livewire component between single-file and multi-file formats"
+    },
+    {
+        "name": "livewire:form",
+        "description": "Create a new Livewire form class"
+    },
+    {
+        "name": "livewire:layout",
+        "description": "Create a new app layout file"
+    },
+    {
+        "name": "livewire:make",
+        "description": "Create a new Livewire component"
+    },
+    {
+        "name": "livewire:publish",
+        "description": "Publish Livewire configuration"
+    },
+    {
+        "name": "livewire:stubs",
+        "description": "Publish Livewire stubs"
+    },
+    {
+        "name": "make:cache-table",
+        "description": "Create a migration for the cache database table"
+    },
+    {
+        "name": "make:cast",
+        "description": "Create a new custom Eloquent cast class"
+    },
+    {
+        "name": "make:channel",
+        "description": "Create a new channel class"
+    },
+    {
+        "name": "make:class",
+        "description": "Create a new class"
+    },
+    {
+        "name": "make:command",
+        "description": "Create a new Artisan command"
+    },
+    {
+        "name": "make:component",
+        "description": "Create a new view component class"
+    },
+    {
+        "name": "make:config",
+        "description": "Create a new configuration file"
+    },
+    {
+        "name": "make:controller",
+        "description": "Create a new controller class"
+    },
+    {
+        "name": "make:data",
+        "description": "Create a new data class"
+    },
+    {
+        "name": "make:enum",
+        "description": "Create a new enum"
+    },
+    {
+        "name": "make:event",
+        "description": "Create a new event class"
+    },
+    {
+        "name": "make:exception",
+        "description": "Create a new custom exception class"
+    },
+    {
+        "name": "make:factory",
+        "description": "Create a new model factory"
+    },
+    {
+        "name": "make:interface",
+        "description": "Create a new interface"
+    },
+    {
+        "name": "make:job",
+        "description": "Create a new job class"
+    },
+    {
+        "name": "make:job-middleware",
+        "description": "Create a new job middleware class"
+    },
+    {
+        "name": "make:listener",
+        "description": "Create a new event listener class"
+    },
+    {
+        "name": "make:livewire",
+        "description": "Create a new Livewire component"
+    },
+    {
+        "name": "make:mail",
+        "description": "Create a new email class"
+    },
+    {
+        "name": "make:mcp-prompt",
+        "description": "Create a new MCP prompt class"
+    },
+    {
+        "name": "make:mcp-resource",
+        "description": "Create a new MCP resource class"
+    },
+    {
+        "name": "make:mcp-server",
+        "description": "Create a new MCP server class"
+    },
+    {
+        "name": "make:mcp-tool",
+        "description": "Create a new MCP tool class"
+    },
+    {
+        "name": "make:middleware",
+        "description": "Create a new HTTP middleware class"
+    },
+    {
+        "name": "make:migration",
+        "description": "Create a new migration file"
+    },
+    {
+        "name": "make:model",
+        "description": "Create a new Eloquent model class"
+    },
+    {
+        "name": "make:notification",
+        "description": "Create a new notification class"
+    },
+    {
+        "name": "make:notifications-table",
+        "description": "Create a migration for the notifications table"
+    },
+    {
+        "name": "make:observer",
+        "description": "Create a new observer class"
+    },
+    {
+        "name": "make:policy",
+        "description": "Create a new policy class"
+    },
+    {
+        "name": "make:provider",
+        "description": "Create a new service provider class"
+    },
+    {
+        "name": "make:queue-batches-table",
+        "description": "Create a migration for the batches database table"
+    },
+    {
+        "name": "make:queue-failed-table",
+        "description": "Create a migration for the failed queue jobs database table"
+    },
+    {
+        "name": "make:queue-table",
+        "description": "Create a migration for the queue jobs database table"
+    },
+    {
+        "name": "make:request",
+        "description": "Create a new form request class"
+    },
+    {
+        "name": "make:resource",
+        "description": "Create a new resource"
+    },
+    {
+        "name": "make:rule",
+        "description": "Create a new validation rule"
+    },
+    {
+        "name": "make:scope",
+        "description": "Create a new scope class"
+    },
+    {
+        "name": "make:seeder",
+        "description": "Create a new seeder class"
+    },
+    {
+        "name": "make:service-repository",
+        "description": "Create a Service and Repository for a Model"
+    },
+    {
+        "name": "make:session-table",
+        "description": "Create a migration for the session database table"
+    },
+    {
+        "name": "make:test",
+        "description": "Create a new test class"
+    },
+    {
+        "name": "make:trait",
+        "description": "Create a new trait"
+    },
+    {
+        "name": "make:view",
+        "description": "Create a new view"
+    },
+    {
+        "name": "mcp:inspector",
+        "description": "Open the MCP Inspector tool to debug and test MCP Servers."
+    },
+    {
+        "name": "mcp:start",
+        "description": "Start the MCP Server for a given handle."
+    },
+    {
+        "name": "media-library:clean",
+        "description": "Clean deprecated conversions and files without related model."
+    },
+    {
+        "name": "media-library:clear",
+        "description": "Delete all items in a media collection."
+    },
+    {
+        "name": "media-library:regenerate",
+        "description": "Regenerate the derived images of media"
+    },
+    {
+        "name": "migrate",
+        "description": "Run the database migrations"
+    },
+    {
+        "name": "migrate:fresh",
+        "description": "Drop all tables and re-run all migrations"
+    },
+    {
+        "name": "migrate:install",
+        "description": "Create the migration repository"
+    },
+    {
+        "name": "migrate:refresh",
+        "description": "Reset and re-run all migrations"
+    },
+    {
+        "name": "migrate:reset",
+        "description": "Rollback all database migrations"
+    },
+    {
+        "name": "migrate:rollback",
+        "description": "Rollback the last database migration"
+    },
+    {
+        "name": "migrate:status",
+        "description": "Show the status of each migration"
+    },
+    {
+        "name": "model:prune",
+        "description": "Prune models that are no longer needed"
+    },
+    {
+        "name": "model:show",
+        "description": "Show information about an Eloquent model"
+    },
+    {
+        "name": "module:composer-update",
+        "description": "update autoload of composer.json file"
+    },
+    {
+        "name": "module:delete",
+        "description": "Delete a module from the application"
+    },
+    {
+        "name": "module:disable",
+        "description": "Disable an array of modules."
+    },
+    {
+        "name": "module:dump",
+        "description": "Dump-autoload the specified module or for all module."
+    },
+    {
+        "name": "module:enable",
+        "description": "Enable the specified module."
+    },
+    {
+        "name": "module:install",
+        "description": "Install the specified module by given package name (vendor\/name)."
+    },
+    {
+        "name": "module:lang",
+        "description": "Check missing language keys in the specified module."
+    },
+    {
+        "name": "module:list",
+        "description": "Show list of all modules."
+    },
+    {
+        "name": "module:list-commands",
+        "description": "List all commands in the specified module(s)"
+    },
+    {
+        "name": "module:make",
+        "description": "Create a new module."
+    },
+    {
+        "name": "module:make-action",
+        "description": "Create a new action class for the specified module."
+    },
+    {
+        "name": "module:make-cast",
+        "description": "Create a new Eloquent cast class for the specified module."
+    },
+    {
+        "name": "module:make-channel",
+        "description": "Create a new channel class for the specified module."
+    },
+    {
+        "name": "module:make-class",
+        "description": "Create a new class"
+    },
+    {
+        "name": "module:make-command",
+        "description": "Generate new Artisan command for the specified module."
+    },
+    {
+        "name": "module:make-component",
+        "description": "Create a new component-class for the specified module."
+    },
+    {
+        "name": "module:make-component-view",
+        "description": "Create a new component-view for the specified module."
+    },
+    {
+        "name": "module:make-controller",
+        "description": "Generate new restful controller for the specified module."
+    },
+    {
+        "name": "module:make-enum",
+        "description": "Create a new enum class for the specified module."
+    },
+    {
+        "name": "module:make-event",
+        "description": "Create a new event class for the specified module"
+    },
+    {
+        "name": "module:make-event-provider",
+        "description": "Create a new event service provider class for the specified module."
+    },
+    {
+        "name": "module:make-exception",
+        "description": "Create a new exception class for the specified module."
+    },
+    {
+        "name": "module:make-factory",
+        "description": "Create a new model factory for the specified module."
+    },
+    {
+        "name": "module:make-helper",
+        "description": "Create a new helper class for the specified module."
+    },
+    {
+        "name": "module:make-interface",
+        "description": "Create a new interface class for the specified module."
+    },
+    {
+        "name": "module:make-job",
+        "description": "Create a new job class for the specified module"
+    },
+    {
+        "name": "module:make-listener",
+        "description": "Create a new event listener class for the specified module"
+    },
+    {
+        "name": "module:make-mail",
+        "description": "Create a new email class for the specified module"
+    },
+    {
+        "name": "module:make-middleware",
+        "description": "Create a new middleware class for the specified module."
+    },
+    {
+        "name": "module:make-migration",
+        "description": "Create a new migration for the specified module."
+    },
+    {
+        "name": "module:make-model",
+        "description": "Create a new model for the specified module."
+    },
+    {
+        "name": "module:make-notification",
+        "description": "Create a new notification class for the specified module."
+    },
+    {
+        "name": "module:make-observer",
+        "description": "Create a new observer for the specified module."
+    },
+    {
+        "name": "module:make-policy",
+        "description": "Create a new policy class for the specified module."
+    },
+    {
+        "name": "module:make-provider",
+        "description": "Create a new service provider class for the specified module."
+    },
+    {
+        "name": "module:make-repository",
+        "description": "Create a new repository class for the specified module."
+    },
+    {
+        "name": "module:make-request",
+        "description": "Create a new form request class for the specified module."
+    },
+    {
+        "name": "module:make-resource",
+        "description": "Create a new resource class for the specified module."
+    },
+    {
+        "name": "module:make-rule",
+        "description": "Create a new validation rule for the specified module."
+    },
+    {
+        "name": "module:make-scope",
+        "description": "Create a new scope class for the specified module."
+    },
+    {
+        "name": "module:make-seed",
+        "description": "Create a new seeder for the specified module."
+    },
+    {
+        "name": "module:make-service",
+        "description": "Create a new service class for the specified module."
+    },
+    {
+        "name": "module:make-test",
+        "description": "Create a new test class for the specified module."
+    },
+    {
+        "name": "module:make-trait",
+        "description": "Create a new trait class for the specified module."
+    },
+    {
+        "name": "module:make-view",
+        "description": "Create a new view for the specified module."
+    },
+    {
+        "name": "module:migrate",
+        "description": "Migrate the migrations from the specified module or from all modules."
+    },
+    {
+        "name": "module:migrate-fresh",
+        "description": "Reset all database tables and re-run the modules migrations."
+    },
+    {
+        "name": "module:migrate-refresh",
+        "description": "Rollback & re-migrate the modules migrations."
+    },
+    {
+        "name": "module:migrate-reset",
+        "description": "Reset the modules migrations."
+    },
+    {
+        "name": "module:migrate-rollback",
+        "description": "Rollback the modules migrations."
+    },
+    {
+        "name": "module:migrate-status",
+        "description": "Status for all module migrations"
+    },
+    {
+        "name": "module:model-show",
+        "description": "Show information about an Eloquent model in modules"
+    },
+    {
+        "name": "module:prune",
+        "description": "Prune models by module that are no longer needed"
+    },
+    {
+        "name": "module:publish",
+        "description": "Publish a module's assets to the application"
+    },
+    {
+        "name": "module:publish-config",
+        "description": "Publish a module's config files to the application"
+    },
+    {
+        "name": "module:publish-migration",
+        "description": "Publish a module's migrations to the application"
+    },
+    {
+        "name": "module:publish-translation",
+        "description": "Publish a module's translations to the application"
+    },
+    {
+        "name": "module:route-provider",
+        "description": "Create a new route service provider for the specified module."
+    },
+    {
+        "name": "module:seed",
+        "description": "Run database seeder from the specified module or from all modules."
+    },
+    {
+        "name": "module:setup",
+        "description": "Setting up modules folders for first use."
+    },
+    {
+        "name": "module:unuse",
+        "description": "Forget the used module with module:use"
+    },
+    {
+        "name": "module:update",
+        "description": "Update dependencies for the specified module or for all modules."
+    },
+    {
+        "name": "module:update-phpunit-coverage",
+        "description": "Update phpunit.xml source\/include path with enabled modules"
+    },
+    {
+        "name": "module:use",
+        "description": "Use the specified module."
+    },
+    {
+        "name": "module:v6:migrate",
+        "description": "Migrate laravel-modules v5 modules statuses to v6."
+    },
+    {
+        "name": "notifications:table",
+        "description": "Create a migration for the notifications table"
+    },
+    {
+        "name": "optimize",
+        "description": "Cache framework bootstrap, configuration, and metadata to increase performance"
+    },
+    {
+        "name": "optimize:clear",
+        "description": "Remove the cached bootstrap files"
+    },
+    {
+        "name": "package:discover",
+        "description": "Rebuild the cached package manifest"
+    },
+    {
+        "name": "pail",
+        "description": "Tails the application logs."
+    },
+    {
+        "name": "permission:assign-role",
+        "description": "Assign a role to a user"
+    },
+    {
+        "name": "permission:cache-reset",
+        "description": "Reset the permission cache"
+    },
+    {
+        "name": "permission:create-permission",
+        "description": "Create a permission"
+    },
+    {
+        "name": "permission:create-role",
+        "description": "Create a role"
+    },
+    {
+        "name": "permission:setup-teams",
+        "description": "Setup the teams feature by generating the associated migration."
+    },
+    {
+        "name": "permission:show",
+        "description": "Show a table of roles and permissions per guard"
+    },
+    {
+        "name": "queue:batches-table",
+        "description": "Create a migration for the batches database table"
+    },
+    {
+        "name": "queue:clear",
+        "description": "Delete all of the jobs from the specified queue"
+    },
+    {
+        "name": "queue:continue",
+        "description": "Resume job processing for a paused queue"
+    },
+    {
+        "name": "queue:failed",
+        "description": "List all of the failed queue jobs"
+    },
+    {
+        "name": "queue:failed-table",
+        "description": "Create a migration for the failed queue jobs database table"
+    },
+    {
+        "name": "queue:flush",
+        "description": "Flush all of the failed queue jobs"
+    },
+    {
+        "name": "queue:forget",
+        "description": "Delete a failed queue job"
+    },
+    {
+        "name": "queue:listen",
+        "description": "Listen to a given queue"
+    },
+    {
+        "name": "queue:monitor",
+        "description": "Monitor the size of the specified queues"
+    },
+    {
+        "name": "queue:pause",
+        "description": "Pause job processing for a specific queue"
+    },
+    {
+        "name": "queue:prune-batches",
+        "description": "Prune stale entries from the batches database"
+    },
+    {
+        "name": "queue:prune-failed",
+        "description": "Prune stale entries from the failed jobs table"
+    },
+    {
+        "name": "queue:restart",
+        "description": "Restart queue worker daemons after their current job"
+    },
+    {
+        "name": "queue:resume",
+        "description": "Resume job processing for a paused queue"
+    },
+    {
+        "name": "queue:retry",
+        "description": "Retry a failed queue job"
+    },
+    {
+        "name": "queue:retry-batch",
+        "description": "Retry the failed jobs for a batch"
+    },
+    {
+        "name": "queue:table",
+        "description": "Create a migration for the queue jobs database table"
+    },
+    {
+        "name": "queue:work",
+        "description": "Start processing jobs on the queue as a daemon"
+    },
+    {
+        "name": "reload",
+        "description": "Reload running services"
+    },
+    {
+        "name": "roster:scan",
+        "description": "Detect packages & approaches in use and output as JSON"
+    },
+    {
+        "name": "route:cache",
+        "description": "Create a route cache file for faster route registration"
+    },
+    {
+        "name": "route:clear",
+        "description": "Remove the route cache file"
+    },
+    {
+        "name": "route:list",
+        "description": "List all registered routes"
+    },
+    {
+        "name": "sail:add",
+        "description": "Add a service to an existing Sail installation"
+    },
+    {
+        "name": "sail:install",
+        "description": "Install Laravel Sail's default Docker Compose file"
+    },
+    {
+        "name": "sail:publish",
+        "description": "Publish the Laravel Sail Docker files"
+    },
+    {
+        "name": "sanctum:prune-expired",
+        "description": "Prune tokens expired for more than specified number of hours"
+    },
+    {
+        "name": "schedule:clear-cache",
+        "description": "Delete the cached mutex files created by scheduler"
+    },
+    {
+        "name": "schedule:finish",
+        "description": "Handle the completion of a scheduled command"
+    },
+    {
+        "name": "schedule:interrupt",
+        "description": "Interrupt the current schedule run"
+    },
+    {
+        "name": "schedule:list",
+        "description": "List all scheduled tasks"
+    },
+    {
+        "name": "schedule:run",
+        "description": "Run the scheduled commands"
+    },
+    {
+        "name": "schedule:test",
+        "description": "Run a scheduled command"
+    },
+    {
+        "name": "schedule:work",
+        "description": "Start the schedule worker"
+    },
+    {
+        "name": "schema:dump",
+        "description": "Dump the given database schema"
+    },
+    {
+        "name": "serve",
+        "description": "Serve the application on the PHP development server"
+    },
+    {
+        "name": "session:table",
+        "description": "Create a migration for the session database table"
+    },
+    {
+        "name": "storage:link",
+        "description": "Create the symbolic links configured for the application"
+    },
+    {
+        "name": "storage:unlink",
+        "description": "Delete existing symbolic links configured for the application"
+    },
+    {
+        "name": "structure-scouts:cache",
+        "description": "Cache discoverers within your application"
+    },
+    {
+        "name": "structure-scouts:clear",
+        "description": "Clear cached discoverers within your application"
+    },
+    {
+        "name": "stub:publish",
+        "description": "Publish all stubs that are available for customization"
+    },
+    {
+        "name": "test",
+        "description": "Run the application tests"
+    },
+    {
+        "name": "tinker",
+        "description": "Interact with your application"
+    },
+    {
+        "name": "up",
+        "description": "Bring the application out of maintenance mode"
+    },
+    {
+        "name": "vendor:publish",
+        "description": "Publish any publishable assets from vendor packages"
+    },
+    {
+        "name": "view:cache",
+        "description": "Compile all of the application's Blade templates"
+    },
+    {
+        "name": "view:clear",
+        "description": "Clear all compiled view files"
+    }
+]

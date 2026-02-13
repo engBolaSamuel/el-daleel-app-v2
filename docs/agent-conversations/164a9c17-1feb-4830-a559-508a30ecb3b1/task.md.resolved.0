@@ -1,0 +1,17 @@
+- [/] Analyze Project Structure
+    - [x] Identify Framework and Key Dependencies
+    - [ ] Explore `Modules` directory
+    - [ ] Analyze Global App Structure (`app/`, `bootstrap/`, [config/](file:///c:/xampp/htdocs/ElDaleel/.editorconfig))
+- [ ] Analyze Backend Implementation
+    - [ ] Check Authentication & Authorization
+    - [ ] Check Core Modules (Geography, etc.)
+    - [ ] Review API Routes and Controllers
+- [ ] Analyze Frontend Implementation
+    - [ ] Review Layouts and Design System
+    - [ ] Review Livewire Components
+    - [ ] Review Assets (Tailwind, JS)
+- [ ] Analyze Database
+    - [ ] Review Migrations
+    - [ ] Review Seeders and Factories
+- [ ] Generate Report
+    - [ ] Compile findings into `project_status_report.md` (Arabic)

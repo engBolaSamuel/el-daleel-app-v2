@@ -1,0 +1,28 @@
+# Seeder Configuration Update
+
+I have updated the Laravel seeder configuration to ensure it works correctly with your project structure.
+
+## Changes Made
+
+### 1. [database/seeders/DatabaseSeeder.php](file:///c:/xampp/htdocs/El_Daleel/database/seeders/DatabaseSeeder.php)
+- Updated the [User](file:///c:/xampp/htdocs/El_Daleel/app/Modules/Auth/Models/User.php#13-53) model import to `App\Modules\Auth\Models\User`.
+- Added a call to [GeographySeeder](file:///c:/xampp/htdocs/El_Daleel/database/seeders/GeographySeeder.php#8-29) so that geographical data is seeded.
+
+### 2. [database/factories/UserFactory.php](file:///c:/xampp/htdocs/El_Daleel/database/factories/UserFactory.php)
+- Added the `protected $model` property to explicitly link the factory to `App\Modules\Auth\Models\User`.
+- Updated the docblock to reflect the correct model.
+
+## Verification
+
+I attempted to run `php artisan db:seed`, but it failed due to a database connection error:
+```
+PDO::__construct("mysql:host=1...")
+```
+This is expected as I cannot access your local MySQL server.
+**Please ensure your XAMPP MySQL server is running** and then run:
+
+```bash
+php artisan db:seed
+```
+
+This should now work correctly.

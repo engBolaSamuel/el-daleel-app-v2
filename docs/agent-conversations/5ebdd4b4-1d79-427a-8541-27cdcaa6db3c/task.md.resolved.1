@@ -1,0 +1,15 @@
+# Upgrade Project to PHP 8.5
+
+- [/] Analyze current project configuration
+    - [x] Check [composer.json](file:///c:/Users/bolas/Herd/ElDaleel/composer.json) for PHP version constraints
+    - [ ] Check for other version-specific configurations (CI/CD, Docker, etc.)
+    - [x] Check available PHP versions on the system (using Herd) - *Tool failed, but app info confirms 8.5.1 is active*
+- [ ] Install/Verify PHP 8.5 availability
+    - [x] Check if PHP 8.5 is installed via Herd - *Confirmed via app info*
+    - [ ] Install PHP 8.5 if missing (if tool available) or notify user - *Already installed*
+- [ ] Update Project Configuration
+    - [ ] Update [composer.json](file:///c:/Users/bolas/Herd/ElDaleel/composer.json) to require `php: ^8.5`
+    - [ ] Run `composer update` (if possible/safe) or advise user
+    - [ ] Update any other config files found
+- [ ] Verify functionality
+    - [ ] Run basic checks/tests to ensure no immediate breakage

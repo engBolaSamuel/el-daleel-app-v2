@@ -6,12 +6,16 @@ use Livewire\Component;
 use Livewire\Attributes\Layout;
 use Livewire\WithPagination;
 use Modules\Catalog\Models\Category;
-use Illuminate\Support\Str;
+use Modules\Catalog\Services\CategoryService;
+use Modules\Catalog\Data\CreateCategoryData;
+use Modules\Catalog\Data\UpdateCategoryData;
 
 #[Layout('components.layouts.admin')]
 class CategoryIndex extends Component
 {
     use WithPagination;
+
+    protected CategoryService $service;
 
     public $search = '';
     public $showModal = false;
@@ -24,6 +28,11 @@ class CategoryIndex extends Component
         'name_en' => 'required|string|max:255',
         'name_ar' => 'required|string|max:255',
     ];
+
+    public function boot(CategoryService $service)
+    {
+        $this->service = $service;
+    }
 
     public function updatingSearch()
     {
@@ -55,20 +64,15 @@ class CategoryIndex extends Component
 
     public function save()
     {
-        $this->validate();
-
-        $data = [
-            'name_en' => $this->name_en,
-            'name_ar' => $this->name_ar,
-            'slug' => Str::slug($this->name_en),
-        ];
+        $validated = $this->validate();
 
         if ($this->editMode) {
-            $category = Category::findOrFail($this->editingId);
-            $category->update($data);
+            $data = UpdateCategoryData::from($validated);
+            $this->service->updateCategory($this->editingId, $data);
             session()->flash('message', __('catalog.category_updated'));
         } else {
-            Category::create($data);
+            $data = CreateCategoryData::from($validated);
+            $this->service->createCategory($data);
             session()->flash('message', __('catalog.category_created'));
         }
 
@@ -77,7 +81,7 @@ class CategoryIndex extends Component
 
     public function delete($id)
     {
-        Category::findOrFail($id)->delete();
+        $this->service->deleteCategory($id);
         session()->flash('message', __('catalog.category_deleted'));
     }
 

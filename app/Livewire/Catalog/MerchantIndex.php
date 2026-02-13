@@ -9,11 +9,16 @@ use Modules\Catalog\Models\Merchant;
 use Modules\Catalog\Models\SubCategory;
 use App\Models\User;
 use Modules\Geography\Models\Street;
+use Modules\Catalog\Services\MerchantService;
+use Modules\Catalog\Data\CreateMerchantData;
+use Modules\Catalog\Data\UpdateMerchantData;
 
 #[Layout('components.layouts.admin')]
 class MerchantIndex extends Component
 {
     use WithPagination;
+
+    protected MerchantService $service;
 
     public $search = '';
     public $showModal = false;
@@ -34,6 +39,11 @@ class MerchantIndex extends Component
         'street_id' => 'required|exists:streets,id',
         'commission_rate' => 'required|numeric|min:0|max:100',
     ];
+
+    public function boot(MerchantService $service)
+    {
+        $this->service = $service;
+    }
 
     public function updatingSearch()
     {
@@ -68,22 +78,15 @@ class MerchantIndex extends Component
 
     public function save()
     {
-        $this->validate();
-
-        $data = [
-            'name' => $this->name,
-            'user_id' => $this->user_id,
-            'sub_category_id' => $this->sub_category_id,
-            'street_id' => $this->street_id,
-            'commission_rate' => $this->commission_rate,
-        ];
+        $validated = $this->validate();
 
         if ($this->editMode) {
-            $merchant = Merchant::findOrFail($this->editingId);
-            $merchant->update($data);
+            $data = UpdateMerchantData::from($validated);
+            $this->service->updateMerchant($this->editingId, $data);
             session()->flash('message', __('catalog.merchant_updated'));
         } else {
-            Merchant::create($data);
+            $data = CreateMerchantData::from($validated);
+            $this->service->createMerchant($data);
             session()->flash('message', __('catalog.merchant_created'));
         }
 
@@ -92,7 +95,7 @@ class MerchantIndex extends Component
 
     public function delete($id)
     {
-        Merchant::findOrFail($id)->delete();
+        $this->service->deleteMerchant($id);
         session()->flash('message', __('catalog.merchant_deleted'));
     }
 

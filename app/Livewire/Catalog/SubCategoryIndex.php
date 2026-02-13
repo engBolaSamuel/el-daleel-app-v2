@@ -7,12 +7,16 @@ use Livewire\Attributes\Layout;
 use Livewire\WithPagination;
 use Modules\Catalog\Models\SubCategory;
 use Modules\Catalog\Models\Category;
-use Illuminate\Support\Str;
+use Modules\Catalog\Services\SubCategoryService;
+use Modules\Catalog\Data\CreateSubCategoryData;
+use Modules\Catalog\Data\UpdateSubCategoryData;
 
 #[Layout('components.layouts.admin')]
 class SubCategoryIndex extends Component
 {
     use WithPagination;
+
+    protected SubCategoryService $service;
 
     public $search = '';
     public $showModal = false;
@@ -29,6 +33,11 @@ class SubCategoryIndex extends Component
         'name_en' => 'required|string|max:255',
         'name_ar' => 'required|string|max:255',
     ];
+
+    public function boot(SubCategoryService $service)
+    {
+        $this->service = $service;
+    }
 
     public function updatingSearch()
     {
@@ -61,21 +70,15 @@ class SubCategoryIndex extends Component
 
     public function save()
     {
-        $this->validate();
-
-        $data = [
-            'category_id' => $this->category_id,
-            'name_en' => $this->name_en,
-            'name_ar' => $this->name_ar,
-            'slug' => Str::slug($this->name_en),
-        ];
+        $validated = $this->validate();
 
         if ($this->editMode) {
-            $subCategory = SubCategory::findOrFail($this->editingId);
-            $subCategory->update($data);
+            $data = UpdateSubCategoryData::from($validated);
+            $this->service->updateSubCategory($this->editingId, $data);
             session()->flash('message', __('catalog.sub_category_updated'));
         } else {
-            SubCategory::create($data);
+            $data = CreateSubCategoryData::from($validated);
+            $this->service->createSubCategory($data);
             session()->flash('message', __('catalog.sub_category_created'));
         }
 
@@ -84,7 +87,7 @@ class SubCategoryIndex extends Component
 
     public function delete($id)
     {
-        SubCategory::findOrFail($id)->delete();
+        $this->service->deleteSubCategory($id);
         session()->flash('message', __('catalog.sub_category_deleted'));
     }
 

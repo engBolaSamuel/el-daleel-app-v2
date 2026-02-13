@@ -6,11 +6,21 @@ use Livewire\Component;
 use Livewire\Attributes\Layout;
 use Livewire\WithPagination;
 use Modules\Geography\Models\Province;
+use Modules\Geography\Services\ProvinceService;
+use Modules\Geography\Data\CreateProvinceData;
+use Modules\Geography\Data\UpdateProvinceData;
 
 #[Layout('components.layouts.admin')]
 class ProvinceIndex extends Component
 {
     use WithPagination;
+
+    protected ProvinceService $service;
+
+    public function boot(ProvinceService $service)
+    {
+        $this->service = $service;
+    }
 
     public $search = '';
     public $showModal = false;
@@ -56,20 +66,15 @@ class ProvinceIndex extends Component
 
     public function save()
     {
-        $this->validate();
+        $validated = $this->validate();
 
         if ($this->editMode) {
-            $province = Province::findOrFail($this->provinceId);
-            $province->update([
-                'name_en' => $this->name_en,
-                'name_ar' => $this->name_ar,
-            ]);
+            $data = UpdateProvinceData::from($validated);
+            $this->service->updateProvince($this->provinceId, $data);
             session()->flash('message', 'Province updated successfully.');
         } else {
-            Province::create([
-                'name_en' => $this->name_en,
-                'name_ar' => $this->name_ar,
-            ]);
+            $data = CreateProvinceData::from($validated);
+            $this->service->createProvince($data);
             session()->flash('message', 'Province created successfully.');
         }
 
@@ -83,7 +88,7 @@ class ProvinceIndex extends Component
 
     public function delete($id)
     {
-        Province::findOrFail($id)->delete();
+        $this->service->deleteProvince($id);
         session()->flash('message', 'Province deleted successfully.');
     }
 

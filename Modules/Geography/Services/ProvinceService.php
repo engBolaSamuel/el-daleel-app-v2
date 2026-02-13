@@ -3,6 +3,9 @@
 namespace Modules\Geography\Services;
 
 use App\Core\Services\BaseService;
+use Modules\Geography\Data\CreateProvinceData;
+use Modules\Geography\Data\UpdateProvinceData;
+use Modules\Geography\Models\Province;
 use Modules\Geography\Repositories\ProvinceRepositoryInterface;
 
 class ProvinceService extends BaseService
@@ -16,13 +19,24 @@ class ProvinceService extends BaseService
 
     public function getAllProvinces()
     {
-        return $this->repository->all();
+        return Province::all();
     }
 
-    public function createProvince(array $data)
+    public function createProvince(CreateProvinceData $data): Province
     {
-        return $this->repository->create($data);
+        return Province::create($data->toArray());
     }
 
-    // Add other business logic methods here
+    public function updateProvince(int $id, UpdateProvinceData $data): Province
+    {
+        $province = Province::findOrFail($id);
+        $province->update($data->toArray());
+        return $province->fresh();
+    }
+
+    public function deleteProvince(int $id): bool
+    {
+        $province = Province::findOrFail($id);
+        return $province->delete();
+    }
 }
